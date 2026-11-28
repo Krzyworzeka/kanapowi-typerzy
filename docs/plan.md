@@ -108,7 +108,7 @@ Weryfikacja techniczna Fazy C została wykonana lokalnie 28.11.2026; wyniki F00�
 
 1. Po każdej karcie agent podaje właścicielowi listę zmienionych plików, sprawdzonych kryteriów i ograniczeń. Uruchamia testy wymagane przez kartę na fikcyjnych danych. Przed commitem uruchamia `trail check`; learning proponuje tylko w sytuacjach opisanych w `AGENTS.md`.
 2. Faza C sprawdza każdą kartę i N1–N5: bezpośrednie żądania dwóch fikcyjnych kont i `anon`, współbieżność przydziału ról, granicę czasu meczu, transakcyjną korektę wyniku, brak ujawnienia danych w odpowiedziach i logach, działanie klawiaturą oraz wąski ekran. Właściciel przegląda wynik przed uznaniem MVP za gotowe.
-3. Przed publikacją właściciel potwierdza zgodność projektu z bezpłatnymi planami i limitem 0 zł miesięcznie (DEC-11), określa moment zakończenia ligi i kryterium nieaktywności, przygotowuje bezpieczną obsługę usunięcia kont i miesięcznej retencji (DEC-10, DEC-13, DEC-14), potwierdza region i aktualne warunki usług, konfiguruje odrębne sekrety, pocztę Auth, informację o danych oraz kopie i próbę odtworzenia. Rzeczywiste konta można dopuścić dopiero po tej kontroli.
+3. Przed publikacją właściciel potwierdza zgodność projektu z bezpłatnymi planami i limitem 0 zł miesięcznie (DEC-11), określa moment zakończenia ligi i kryterium nieaktywności, zatwierdza oraz sprawdza w osobnym środowisku przedprodukcyjnym procedurę z `docs/usuwanie-i-retencja.md` dla usunięcia kont i miesięcznej retencji (DEC-10, DEC-13, DEC-14), potwierdza region i aktualne warunki usług, konfiguruje odrębne sekrety, pocztę Auth, informację o danych oraz kopie i próbę odtworzenia. Rzeczywiste konta można dopuścić dopiero po tej kontroli.
 
 ## Źródła techniczne do ponownego sprawdzenia przy budowie
 
