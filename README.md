@@ -16,7 +16,7 @@ Specyfikacja MVP aplikacji do typowania wyników piłkarskich w jednej wspólnej
 
 ## Budowa
 
-Plan techniczny znajduje się w `docs/plan.md`. F00–F05 i techniczna weryfikacja Fazy C przeszły lokalnie 28 listopada 2026 na fikcyjnych danych. Aplikacja Next.js obsługuje konta, terminarz, prywatne typowanie, wyniki końcowe z punktacją i wspólną tabelę ligi. Migracje Supabase tworzą prywatny schemat, profile z RLS, atomowy przydział trzech ról administratora oraz tabele mistrzostw, drużyn, meczów i typów. Przed publikacją pozostają przegląd właściciela i decyzje operacyjne opisane w planie.
+Plan techniczny znajduje się w `docs/plan.md`. F00–F05 i techniczna weryfikacja Fazy C przeszły lokalnie 28 listopada 2026 na fikcyjnych danych. Aplikacja Next.js obsługuje konta, terminarz, prywatne typowanie, wyniki końcowe z punktacją i wspólną tabelę ligi. Migracje Supabase tworzą prywatny schemat, profile z RLS, atomowy przydział trzech ról administratora oraz tabele mistrzostw, drużyn, meczów i typów. Budżet usług wynosi 0 zł miesięcznie; przed publikacją pozostają przegląd właściciela i sprawdzenie warunków bezpłatnych planów oraz pozostałych decyzji operacyjnych z planu.
 
 Lokalny interfejs uruchom bez konfiguracji produkcyjnej:
 

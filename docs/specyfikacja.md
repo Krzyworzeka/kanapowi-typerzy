@@ -170,6 +170,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - DEC-8: Dobór technologii jest decyzją Fazy A. Źródło: właściciel.
 - DEC-9: Kontrola prototypu nie jest badaniem użyteczności; wyników kontroli nie uogólnia się na użytkowników. Źródło: właściciel.
 - DEC-10: Usunięcie konta usuwa powiązane typy, a tabela ligi przelicza się bez tego konta. Źródło: właściciel, 28.11.2026.
+- DEC-11: Miesięczny budżet na usługi MVP wynosi 0 zł; korzystać wyłącznie z bezpłatnych planów, bez uruchamiania płatnych zasobów. Źródło: właściciel, 28.11.2026.
 
 **Założenia do akceptacji**
 - A1: Nick i hasło służą do logowania; e-mail jest wymagany przy rejestracji, ale w MVP nie służy do logowania ani odzyskiwania hasła.
@@ -187,18 +188,18 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 **Pytania otwarte**
 - Q1: Rozstrzygnięte w DEC-10. Przed produkcją pozostaje ustalić okres przechowywania i bezpieczną ścieżkę wykonania usunięcia.
 - Q2: Czy przed zakończeniem meczu w MVP pokazywać wynik na żywo? Prototyp go pokazuje, ale administracyjne wprowadzanie wyników na żywo jest „Później”; do decyzji przed F04. Domyślnie nie pokazywać.
-- Q3: Jaki dokładny limit czasu/kosztu obejmuje „jak najszybciej”? Wpływa na plan i może wymagać przesunięcia funkcji; przed Fazą A.
+- Q3: Rozstrzygnięte: termin 29.11.2026, budżet usług 0 zł miesięcznie (DEC-11). Bezpłatny wariant wymaga sprawdzenia warunków dostawców przed publikacją.
 
 ## 12. Pytania otwarte i ryzyka
 
 - R1: Brak testu użyteczności z obstawiaczami — ryzyko problemów z typowaniem i odczytem tabeli. Ograniczenie: testować na fikcyjnych danych przed publikacją.
 - R2: Przydział pierwszych trzech adminów jest wrażliwy na równoczesne rejestracje. Ograniczenie: decyzję wdrożyć w sposób atomowy i sprawdzić testem współbieżności.
-- R3: Brak terminu i budżetu może zmienić rozmiar MVP. Ograniczenie: Faza A przygotowuje kolejność oraz wskazuje elementy do przesunięcia.
+- R3: Termin 29.11.2026 i budżet 0 zł miesięcznie ograniczają wybór usług oraz dostępność aplikacji i kopii. Ograniczenie: przed publikacją sprawdzić zgodność z bezpłatnymi planami i udokumentować procedurę kopii.
 - R4: Prywatne ligi i ligi zespołowe mogą zmienić model uprawnień. Ograniczenie: nie implementować ich jako ukrytej części MVP; zaplanować osobno.
 
 ## 13. Jak budować z tą specyfikacją
 
-**Zadania właściciela:** polityka usuwania kont została ustalona (DEC-10). Przed Fazą A podać dostępny termin/budżet (Q3) i wskazać narzędzie agenta programującego oraz osoby przeglądające projekt. Przed testem z prawdziwymi osobami lub publikacją przygotować informację o danych, zweryfikować region i aktualne warunki usług, skonfigurować osobne środowisko produkcyjne oraz sprawdzić reguły dostępu i usuwanie kont. Nie przekazywać agentowi prawdziwych danych ani kluczy produkcyjnych.
+**Zadania właściciela:** polityka usuwania kont została ustalona (DEC-10), a termin i budżet usług określono w Q3 i DEC-11. Przed testem z prawdziwymi osobami lub publikacją przygotować informację o danych, zweryfikować region i aktualne warunki bezpłatnych usług, skonfigurować osobne środowisko produkcyjne oraz sprawdzić reguły dostępu i usuwanie kont. Nie przekazywać agentowi prawdziwych danych ani kluczy produkcyjnych.
 
 **Faza A — plan:** uruchom agenta na najwyższym poziomie rozumowania i poproś o plan techniczny całego MVP na podstawie `docs/specyfikacja.md`, kart `docs/funkcje/` i `DESIGN.md`. Plan zapisuje się w `docs/plan.md`; technologia pozostaje do wyboru tej fazy.
 

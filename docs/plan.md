@@ -4,24 +4,24 @@ Faza A · 28 listopada 2026. Podstawa: `docs/specyfikacja.md` (§§3–13), kart
 
 ## Ramy i kolejność
 
-- Właściciel wskazał **29 listopada 2026** jako termin MVP i sam przegląda zmiany. Budżet miesięczny usług pozostaje nieustalony (Q3). Przy tak krótkim terminie nie należy deklarować gotowości do publikacji bez odbioru wszystkich kart i kontroli bezpieczeństwa.
+- Właściciel wskazał **29 listopada 2026** jako termin MVP i sam przegląda zmiany. Budżet usług wynosi **0 zł miesięcznie** (Q3, DEC-11); nie uruchamiać płatnych zasobów. Przy tak krótkim terminie nie należy deklarować gotowości do publikacji bez odbioru wszystkich kart i kontroli bezpieczeństwa.
 - Ścieżka krytyczna: F00 → F01 → F02 → F03 → F04 → F05 → Faza C. Jedna karta na sesję; po niej aktualizacja planu i README. Jeśli termin wymaga zmniejszenia MVP, właściciel najpierw aktualizuje specyfikację i karty.
-- Q1 rozstrzygnięto: usunięcie konta usuwa jego typy i przelicza tabelę (DEC-10). Przed F04 właściciel rozstrzyga Q2 (wynik na żywo); obecny zakres zakłada brak wyniku na żywo. Przed publikacją rozstrzyga budżet, okres przechowywania, bezpieczną ścieżkę usunięcia, region, przetwarzanie danych i kopie.
+- Q1 rozstrzygnięto: usunięcie konta usuwa jego typy i przelicza tabelę (DEC-10). Q3 rozstrzygnięto: termin 29.11.2026 i bezpłatne usługi (DEC-11). Q2 (wynik na żywo) pozostaje formalnie otwarte; obecny zakres zakłada jego brak. Przed publikacją właściciel rozstrzyga okres przechowywania, bezpieczną ścieżkę usunięcia, region, przetwarzanie danych i kopie.
 - Dwie migracje F00 są już w `supabase/migrations/`; ich istnienie nie oznacza odbioru całej karty.
 
 ## Architektura
 
 - Aplikacja: Next.js z TypeScript, interfejs po polsku. Kod serwerowy obsługuje operacje wymagające sekretów i logowanie nickiem. `prototyp/index.html` pozostaje referencją przepływów, nie źródłem danych.
 - Dane i logowanie: Supabase Auth przechowuje e-mail i hasło; PostgreSQL przechowuje dane aplikacji. Lokalny stos i oddzielny projekt testowy używają wyłącznie fikcyjnych kont. Produkcja wymaga osobnego projektu i konfiguracji właściciela.
-- Hosting: proponowany Vercel, funkcje w regionie `fra1` przy bazie Supabase w `eu-central-1` (Frankfurt). Wybór płatnego planu i wymagania dotyczące regionu właściciel potwierdza przed publikacją.
+- Hosting: proponowany Vercel Hobby za 0 zł, funkcje w regionie `fra1` przy bazie Supabase Free w `eu-central-1` (Frankfurt). Przed publikacją właściciel potwierdza, że projekt spełnia warunek osobistego, niekomercyjnego użycia Vercel Hobby oraz wymagania dotyczące regionu; gdy nie spełnia warunku, trzeba wybrać inne rozwiązanie mieszczące się w budżecie.
 - Migracje: wersjonowane pliki SQL w `supabase/migrations/`, najpierw stosowane do lokalnej bazy Supabase, potem do odrębnego projektu testowego. Zmian schematu nie wprowadza się ręcznie w produkcji. Przed użyciem CLI sprawdzić wersję i `--help`: CLI v3 zmienił domyślny cel poleceń.
 - Dostęp: RLS i jawne uprawnienia SQL na każdej tabeli dostępnej przez Data API. Schemat `app_private` nie jest udostępniany przez API. Klucz serwisowy działa tylko w kodzie serwerowym i wyłącznie dla niezbędnych operacji uprzywilejowanych; zwykłe żądania zachowują kontekst sesji i RLS. Brak konfiguracji zatrzymuje funkcję bez wartości domyślnych.
 
 ### Region, koszt i kopie
 
 - Dla produkcji wskazano konkretny region `eu-central-1`, ponieważ ogólna grupa „Europe” może objąć Londyn lub Zurych. Region projektu Supabase można zmienić przez migrację do nowego projektu. Właściciel przed publikacją potwierdza miejsce przetwarzania i warunki usług.
-- Według cenników z 28.11.2026 Supabase Free kosztuje $0/mies. (500 MB bazy, 50 tys. aktywnych użytkowników miesięcznie, 5 GB transferu, maksymalnie dwa aktywne projekty, wstrzymanie po tygodniu bezczynności) i nie ma automatycznych kopii. Pro zaczyna się od $25/mies. za pierwszy projekt i obejmuje dzienne kopie przechowywane 7 dni. Vercel Hobby $0/mies. służy do użytku osobistego, niekomercyjnego; Pro zaczyna się od $20/mies. Bazowy wariant płatnej produkcji to zatem **od $45/mies.** przed podatkami, nadwyżkami, domeną i ewentualną pocztą. Bez ustalonego budżetu nie uruchamiać płatnych zasobów.
-- Na Free trzeba regularnie wykonywać eksport logiczny danych i próbę odtworzenia w innym projekcie testowym; migracje odtwarzają tylko strukturę. Przed produkcją właściciel wybiera plan, retencję i procedurę odtwarzania. Zrzuty i sekrety pozostają poza repozytorium.
+- Według cenników sprawdzonych 28.11.2026 Supabase Free kosztuje $0/mies. (500 MB bazy, 50 tys. aktywnych użytkowników miesięcznie, 5 GB transferu, maksymalnie dwa aktywne projekty, wstrzymanie po tygodniu bezczynności) i nie ma automatycznych kopii. Vercel Hobby kosztuje $0/mies., lecz służy tylko do użytku osobistego, niekomercyjnego. Przy limicie 0 zł korzystać wyłącznie z tych bezpłatnych planów po sprawdzeniu warunków użycia; nie uruchamiać płatnego planu, nadwyżek, płatnej domeny ani płatnej poczty. Jeśli bezpłatne warunki nie wystarczą, publikacja wymaga zmiany rozwiązania lub osobnej decyzji właściciela o budżecie.
+- Na Free trzeba regularnie wykonywać eksport logiczny danych i próbę odtworzenia w innym projekcie testowym; migracje odtwarzają tylko strukturę. Przed produkcją właściciel ustala retencję i procedurę odtwarzania w granicach bezpłatnego planu. Zrzuty i sekrety pozostają poza repozytorium.
 - Źródła: [Supabase pricing](https://supabase.com/pricing), [regions](https://supabase.com/docs/guides/platform/regions), [backups](https://supabase.com/docs/guides/platform/backups), [Vercel pricing](https://vercel.com/pricing), [regions](https://vercel.com/docs/regions), [CLI v3](https://supabase.com/changelog/supabase-cli-v3). Ceny i limity sprawdzić ponownie przy zakupie.
 
 ### Model danych i granice dostępu
@@ -105,7 +105,7 @@ Weryfikacja techniczna Fazy C została wykonana lokalnie 28.11.2026; wyniki F00�
 
 1. Po każdej karcie agent podaje właścicielowi listę zmienionych plików, sprawdzonych kryteriów i ograniczeń. Uruchamia testy wymagane przez kartę na fikcyjnych danych. Przed commitem uruchamia `trail check`; learning proponuje tylko w sytuacjach opisanych w `AGENTS.md`.
 2. Faza C sprawdza każdą kartę i N1–N5: bezpośrednie żądania dwóch fikcyjnych kont i `anon`, współbieżność przydziału ról, granicę czasu meczu, transakcyjną korektę wyniku, brak ujawnienia danych w odpowiedziach i logach, działanie klawiaturą oraz wąski ekran. Właściciel przegląda wynik przed uznaniem MVP za gotowe.
-3. Przed publikacją właściciel ustala budżet, okres przechowywania i bezpieczną ścieżkę usunięcia według DEC-10, potwierdza region i aktualne warunki usług, konfiguruje odrębne sekrety, pocztę Auth, informację o danych oraz kopie i próbę odtworzenia. Rzeczywiste konta można dopuścić dopiero po tej kontroli.
+3. Przed publikacją właściciel potwierdza zgodność projektu z bezpłatnymi planami i limitem 0 zł miesięcznie (DEC-11), ustala okres przechowywania i bezpieczną ścieżkę usunięcia według DEC-10, potwierdza region i aktualne warunki usług, konfiguruje odrębne sekrety, pocztę Auth, informację o danych oraz kopie i próbę odtworzenia. Rzeczywiste konta można dopuścić dopiero po tej kontroli.
 
 ## Źródła techniczne do ponownego sprawdzenia przy budowie
 
