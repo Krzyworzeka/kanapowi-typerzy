@@ -15,7 +15,7 @@ Specyfikacja MVP aplikacji do typowania wyników piłkarskich w jednej wspólnej
 
 ## Budowa
 
-Plan techniczny znajduje się w `docs/plan.md`. F00 odebrano 28 listopada 2026; F01 jest gotowa do ręcznego odbioru. Aplikacja Next.js obsługuje rejestrację, logowanie nickiem, sesję i wylogowanie. Migracje Supabase tworzą prywatny schemat oraz tabelę profili z RLS i atomowym przydziałem trzech ról administratora. Terminarz i typowanie powstaną w kolejnych kartach.
+Plan techniczny znajduje się w `docs/plan.md`. F00 i F01 odebrano lokalnie 28 listopada 2026 na fikcyjnych danych. Aplikacja Next.js obsługuje rejestrację, logowanie nickiem, sesję i wylogowanie. Migracje Supabase tworzą prywatny schemat oraz tabelę profili z RLS i atomowym przydziałem trzech ról administratora. Terminarz i typowanie powstaną w kolejnych kartach.
 
 Lokalny interfejs uruchom bez konfiguracji produkcyjnej:
 
