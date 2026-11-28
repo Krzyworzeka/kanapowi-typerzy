@@ -124,7 +124,8 @@ export default function AccountPage() {
               <div><dt>Nick</dt><dd>{profile.nick}</dd></div>
               <div><dt>Rola</dt><dd>{profile.role}</dd></div>
             </dl>
-            <p>Terminarz i typowanie pojawią się w kolejnych etapach.</p>
+            <p>Terminarz jest dostępny. Typowanie pojawi się w kolejnym etapie.</p>
+            <a className="secondary-link" href="/terminarz">Zobacz terminarz</a>
             <button className="secondary-button" disabled={busy} onClick={() => void logout()}>
               {busy ? "Wylogowuję…" : "Wyloguj"}
             </button>

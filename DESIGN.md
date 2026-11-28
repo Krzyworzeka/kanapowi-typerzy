@@ -38,3 +38,11 @@ Interfejs prywatnej ligi sportowej: czytelny, rzeczowy i lekko dynamiczny. Ciemn
 - Etykiety są widoczne nad polami, tekst wejściowy ma co najmniej 16 px, przyciski mają co najmniej 44 px wysokości, a fokus jest wyraźny. Błąd walidacji pojawia się przy odpowiednim polu i nie usuwa wpisanych wartości.
 - Błąd logowania i konflikt danych konta mają neutralne komunikaty, bez e-maila, nicku innego konta i szczegółów technicznych. Podczas zapisu przycisk pokazuje trwającą operację; sukces dopiero po potwierdzeniu przez serwer. Brak sieci pozwala ponowić bez ponownego wpisywania danych.
 - Po zalogowaniu własny nick i rola są widoczne w karcie konta. E-mail i hasło nie są tam wyświetlane. Wylogowanie jest osobną, czytelną akcją. Reset hasła pozostaje poza MVP.
+
+## E2–E3 · Mistrzostwa i terminarz
+
+- Zalogowani widzą nazwę i daty edycji oraz listę meczów uporządkowaną według czasu w strefie `Europe/Warsaw`. Pusty terminarz wyjaśnia, że mecze nie zostały jeszcze dodane.
+- Administrator widzi osobne białe karty: utworzenie mistrzostw, dodanie drużyny i dodanie meczu. Po utworzeniu jednej edycji formularz mistrzostw znika; drużyny i spotkania można dodawać dalej.
+- Mecz wybiera gospodarzy i gości z listy drużyn oraz lokalną datę i godzinę. Korekta otwiera formularz z wartościami meczu i ostrzeżeniem, że istniejące typy zostaną usunięte. Nie ma przycisku usuwania meczu.
+- Błędy są przy polach lub formularzu, nie czyszczą wpisanych wartości. Podczas zapisu akcja jest nieaktywna; sukces i odświeżony terminarz pojawiają się dopiero po odpowiedzi serwera. Nieistniejące i podwójne godziny zmiany czasu wymagają wybrania innej godziny.
+- Formularze i listy składają się w jedną kolumnę na wąskim ekranie. Pola i przyciski mają co najmniej 44 px wysokości, widoczny fokus i tekst co najmniej 16 px.

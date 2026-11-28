@@ -1,6 +1,6 @@
 # F02 · Mistrzostwa, drużyny i terminarz
 
-**Status:** do zrobienia · **Priorytet:** MVP-1 · **Złożoność:** średnia → poziom Średni — formularze tworzą publiczne rekordy i walidują spójność terminarza.
+**Status:** odebrane lokalnie 28.11.2026 na danych fikcyjnych · **Priorytet:** MVP-1 · **Złożoność:** średnia → poziom Średni — formularze tworzą publiczne rekordy i walidują spójność terminarza.
 **Zależy od:** F00, F01 · **Źródło:** odpowiedź właściciela, DEC-1, A4, A6.
 
 ## Do przeczytania

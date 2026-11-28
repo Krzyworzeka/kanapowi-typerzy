@@ -55,6 +55,12 @@ Logowanie nickiem wymaga serwerowego odczytu identyfikatora profilu po nicku, na
 
 ## F02 · Mistrzostwa, drużyny i mecze
 
+Stan 28.11.2026: F02 odebrano lokalnie na fikcyjnych danych. Migracja `20261128195754_f02_schedule.sql` tworzy jedną edycję piłkarską, drużyny, mecze i zamkniętą dla klientów tabelę typów potrzebną do atomowej korekty. F03 doda do typów polityki zapisu i interfejs. RLS i granty pozwalają zalogowanym czytać terminarz, a zapis i korektę przyznają wyłącznie administratorowi. Wyzwalacz bazy sprawdza czas i powiązania meczu, odrzuca korektę po rozpoczęciu oraz usuwa typy korygowanego spotkania w tej samej transakcji.
+
+Testy F02-KA1–KA6 przeszły w lokalnym Supabase: błędne daty i nazwy, duplikat drużyny, ta sama drużyna po obu stronach, termin poza edycją, zakaz zapisu przez obstawiacza także przez Data API, korekta z dwoma typami, blokada korekty rozpoczętego meczu i zakaz usuwania spotkania. Godzina `2027-06-10T18:00` w Warszawie zapisała się jako `16:00Z`; niejednoznaczna godzina zmiany czasu została odrzucona. W przeglądarce administrator utworzył edycję, dwie drużyny i mecz, a fikcyjny obstawiacz zobaczył go jako 10.06.2027, 18:00 (Warszawa), bez formularzy administracyjnych. Kompilacja i kontrola typów przeszły w odizolowanej kopii bez `.env`; lokalny doradca bezpieczeństwa nie zgłosił ostrzeżeń. Po testach lokalną bazę wyczyszczono i ponownie zastosowano migracje.
+
+Ograniczenia: F02 nie udostępnia jeszcze typowania ani wyników; to zadania F03 i F04. Nieistniejące i podwójne godziny zmiany czasu są odrzucane, więc administrator wybiera jednoznaczną godzinę. Migracja została zastosowana wyłącznie lokalnie, bez danych produkcyjnych.
+
 Tabele przechowują jedną edycję piłkarską, unikalne nazwy drużyn w edycji i mecze z czasem `timestamptz`. Formularz prezentuje daty w `Europe/Warsaw`; baza przechowuje jednoznaczny moment rozpoczęcia, także przy zmianie czasu. Klucze obce i ograniczenia walidują puste nazwy, różne drużyny z tej edycji, zakres dat i spójność powiązań. Tylko administrator tworzy i zmienia dane. Korekta nierozegranego meczu blokuje jego rekord i usuwa wszystkie typy w tej samej transakcji; rozpoczętego meczu nie można tak poprawić, a meczu nie można usunąć przez aplikację. Odbiór F02-KA1–KA6 obejmuje bezpośrednią próbę zapisu obstawiacza, korektę z typami i godzinę w polskiej strefie.
 
 ## F03 · Typy
