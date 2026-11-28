@@ -11,6 +11,7 @@ Specyfikacja MVP aplikacji do typowania wyników piłkarskich w jednej wspólnej
 - `docs/funkcje/` — karty funkcji F00–F05.
 - `docs/wnioski-z-testow.md` — wyniki kontroli prototypu; brak badań użyteczności z ludźmi.
 - `AGENTS.md` i `CLAUDE.md` — wspólne zasady pracy agentów.
+- Wnioski z pracy z agentem: `.trail/learnings/` (Trail-code).
 
 ## Budowa
 
