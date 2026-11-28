@@ -14,7 +14,7 @@
 | F01 | Cztery równoległe rejestracje dały dokładnie trzy role administratora i jedną obstawiacza. Odrzucono podrobioną rolę, duplikaty, zmianę roli i odczyt cudzego profilu oraz e-maila. Ponowiono lokalny test F01 z wynikiem pozytywnym. |
 | F02 | Ponowiony test lokalny sprawdził walidację dat i drużyn, polską strefę czasu, odmowę zapisu przez obstawiacza, korektę meczu z dwoma typami i blokadę korekty rozpoczętego spotkania. Wszystkie asercje przeszły po aktualizacji ignorowanego skryptu testowego do zapisu typów przez sesje kont. |
 | F03 | Ponowiony test sprawdził własność typów dwóch kont, błędne gole, podwójny zapis, korektę terminarza oraz odmowę zapisu przez API i Data API po rozpoczęciu. Wszystkie asercje przeszły. |
-| F04 | Ponowiony test sprawdził 5/3/2/0 punktów, statusy, odrzucenie wyniku przed rozpoczęciem i zapisu przez obstawiacza, błędne wartości oraz przeliczenie wszystkich punktów po korekcie. Wszystkie asercje przeszły. |
+| F04 | Ponowiony test sprawdził 5/3/2/0 punktów, statusy, odrzucenie wyniku przed rozpoczęciem i zapisu przez obstawiacza, błędne wartości oraz przeliczenie wszystkich punktów po korekcie. Wszystkie asercje przeszły. W przeglądarce konto obstawiacza z własnym typem zobaczyło wynik `2:1` i „Twoje punkty: 5”. |
 | F05 | Ponowiony test sprawdził sumy 10, 10, 7 i miejsca 1, 1, 3, zmianę rankingu po korekcie, odmowę dostępu anonimowego oraz odpowiedź z samymi polami `place`, `nick`, `total_points`. W wycofywanej transakcji usunięcie fikcyjnego konta zmniejszyło liczbę wierszy tabeli z 3 do 2 i przeliczyło sumy. |
 
 ## Niezmienniki i interfejs
@@ -30,6 +30,6 @@
 ## Ograniczenia i decyzja właściciela
 
 1. Testy i migracje dotyczyły wyłącznie lokalnego środowiska. Skrypty integracyjne w ignorowanym katalogu `.tools/` nie są częścią repozytorium; ten raport zapisuje ich wyniki, lecz nie zastępuje ponownego testu w środowisku przedprodukcyjnym.
-2. Po odbiorze Fazy C wykonano dodatkową próbę odtworzenia fikcyjnych danych aplikacji i Auth w osobnej lokalnej bazie; liczby rekordów, relacje i ranking się zgodziły. Nie odtworzono wszystkich schematów i grantów dostawcy ani nie uruchomiono usługi Auth na bazie próbnej. Szczegóły i ograniczenia są w `docs/kopie-i-odtwarzanie.md`.
+2. Po odbiorze Fazy C wykonano dodatkową próbę odtworzenia fikcyjnych danych aplikacji i Auth w drugim lokalnym stosie Supabase. Zgadzały się liczby rekordów i relacje; działały logowanie, odczyt własnych punktów i ranking przez API. Nie była to próba odtworzenia w hostowanym projekcie. Szczegóły i ograniczenia są w `docs/kopie-i-odtwarzanie.md`.
 3. Przed publikacją właściciel ustala budżet, okres przechowywania i bezpieczną ścieżkę usunięcia konta, potwierdza region i warunki usług, konfiguruje odrębne sekrety oraz pocztę Auth, przygotowuje informację o danych i sprawdza pełne odtworzenie w osobnym środowisku Supabase. Wynik na żywo pozostaje poza MVP; Q2 w specyfikacji wymaga formalnego zamknięcia.
 4. Właściciel przegląda ten odbiór przed uznaniem MVP za gotowe do publikacji. Do tego czasu nie dopuszczać prawdziwych kont i danych.
