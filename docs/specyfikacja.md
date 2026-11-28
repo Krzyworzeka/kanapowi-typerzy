@@ -23,7 +23,7 @@ Nie przeprowadzono testów użyteczności z uczestnikami. Dostępne wyniki pocho
 
 **Główna ścieżka:** administrator zakłada edycję mistrzostw, wpisuje drużyny, mecze i wyniki; obstawiacz tworzy konto, typuje otwarte spotkania i śledzi punkty w tabeli wspólnej ligi.
 
-**Czas na pierwszą wersję:** właściciel chce gotowego produktu jak najszybciej; dokładny limit czasu nie został określony. Plan techniczny powinien potwierdzić kolejność i rozmiar prac.
+**Czas na pierwszą wersję:** termin MVP to 29.11.2026, przy budżecie usług 0 zł miesięcznie (Q3, DEC-11). Plan techniczny określa kolejność i rozmiar prac.
 
 **W MVP:**
 - Rejestracja i logowanie za pomocą unikalnego nicku i hasła; wymagany e-mail.
@@ -40,6 +40,7 @@ Nie przeprowadzono testów użyteczności z uczestnikami. Dostępne wyniki pocho
 - Wiele mistrzostw, schemat rozgrywek, inne dyscypliny i konfigurowalne punktacje — właściciel ogranicza MVP do jednej edycji i piłki nożnej.
 - Wyniki na żywo, automatyczne wyniki z API, karne, przypomnienia, odznaki, płatności i nagrody — niepotrzebne do podstawowej ścieżki.
 - Reset/zmiana hasła i późniejsze nadawanie uprawnień administratora przez innych adminów — wskazane przez właściciela jako przyszła faza.
+- Samoobsługowe usuwanie własnego konta oraz narzędzie administratora do usuwania nieaktywnych kont — później; nie są wymagane jako funkcje interfejsu MVP.
 - Dodatkowy tie-break w tabeli — w MVP wspólne miejsce.
 
 ## 4. Role i uprawnienia
@@ -47,8 +48,8 @@ Nie przeprowadzono testów użyteczności z uczestnikami. Dostępne wyniki pocho
 | Rola | Co widzi | Co tworzy | Co zmienia | Co usuwa |
 |---|---|---|---|---|
 | Niezalogowany | Ekrany logowania i rejestracji | Konto przez rejestrację | Własne dane rejestracyjne przed zapisem | Nie dotyczy |
-| Obstawiacz | Terminarz, statusy i wyniki meczów, własne typy, własne punkty i tabelę ligi | Własne typy | Własny typ przed rozpoczęciem meczu | Własny typ zgodnie z regułą korekty meczu; konta — Q1 |
-| Administrator | Wszystkie dane meczów i tabela | Mistrzostwa, drużyny, mecze i wyniki | Mecze przed rozpoczęciem; wyniki po meczu | Nie usuwa kont. Usunięcie meczu — A6 |
+| Obstawiacz | Terminarz, statusy i wyniki meczów, własne typy, własne punkty i tabelę ligi | Własne typy | Własny typ przed rozpoczęciem meczu | Własny typ zgodnie z regułą korekty meczu; usuwanie własnego konta poza MVP (DEC-14) |
+| Administrator | Wszystkie dane meczów i tabela | Mistrzostwa, drużyny, mecze i wyniki | Mecze przed rozpoczęciem; wyniki po meczu | Nie usuwa kont przez interfejs MVP; usuwanie nieaktywnych kont później (DEC-14). Usunięcie meczu — A6 |
 
 Pierwsze trzy zalogowane konta uzyskują rolę administratora (DEC-3). Każda późniejsza zmiana roli wymaga uprawnionego procesu administracyjnego, który jest poza MVP.
 
@@ -121,7 +122,7 @@ Pozycja nie wymaga osobnego rekordu wejściowego: aplikacja wylicza sumę punkt�
 
 **Poziom:** P1 — konta zawierają e-mail, pseudonim i dane logowania.
 
-**Dane osobowe:** nick służy do identyfikacji i prezentacji w rankingu; e-mail do rejestracji i logowania/identyfikacji konta, bez wiadomości w MVP; hasło do uwierzytelnienia i nie może być przechowywane jawnie. Nick widzą inni uczestnicy tabeli; e-mail widzi jego właściciel oraz usługa logowania; typy i punkty widzi właściciel oraz mechanizm rozliczania. Usunięcie konta obejmuje jego typy i usuwa je z tabeli (DEC-10); okres przechowywania i bezpieczną ścieżkę wykonania należy ustalić przed produkcją.
+**Dane osobowe:** nick służy do identyfikacji i prezentacji w rankingu; e-mail do rejestracji i logowania/identyfikacji konta, bez wiadomości w MVP; hasło do uwierzytelnienia i nie może być przechowywane jawnie. Nick widzą inni uczestnicy tabeli; e-mail widzi jego właściciel oraz usługa logowania; typy i punkty widzi właściciel oraz mechanizm rozliczania. Dane ligi i konta przechowuje się przez miesiąc po zakończeniu ligi, jeśli nie są dodawane kolejne spotkania (DEC-13). Usunięcie konta obejmuje jego typy i usuwa je z tabeli (DEC-10). Przed przyjęciem prawdziwych kont trzeba określić, jak stwierdza się koniec ligi i nieaktywność konta, oraz przygotować bezpieczny proces obsługi żądania usunięcia i wykonania retencji; samodzielny ekran usuwania nie należy do MVP (DEC-14).
 
 **Niezmienniki:**
 - N1: Obstawiacz może odczytywać i zmieniać tylko własne typy; test dwóch kont sprawdza również bezpośrednie próby dostępu poza interfejsem.
@@ -172,6 +173,8 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - DEC-10: Usunięcie konta usuwa powiązane typy, a tabela ligi przelicza się bez tego konta. Źródło: właściciel, 28.11.2026.
 - DEC-11: Miesięczny budżet na usługi MVP wynosi 0 zł; korzystać wyłącznie z bezpłatnych planów, bez uruchamiania płatnych zasobów. Źródło: właściciel, 28.11.2026.
 - DEC-12: MVP nie pokazuje wyniku na żywo przed zakończeniem meczu; administrator wpisuje wynik końcowy. Źródło: właściciel, 28.11.2026.
+- DEC-13: Dane ligi i konta przechowuje się przez miesiąc po zakończeniu ligi, pod warunkiem że nie są dodawane kolejne spotkania. Źródło: właściciel, 28.11.2026.
+- DEC-14: Użytkownik może usunąć własne konto, a administrator może usunąć konto nieaktywne. Funkcje samoobsługowego i administracyjnego usuwania nie są wymagane w MVP; przed przyjęciem prawdziwych kont musi istnieć bezpieczny proces wykonania usunięcia. Źródło: właściciel, 28.11.2026.
 
 **Założenia do akceptacji**
 - A1: Nick i hasło służą do logowania; e-mail jest wymagany przy rejestracji, ale w MVP nie służy do logowania ani odzyskiwania hasła.
@@ -187,7 +190,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - N1–N5 opisane w sekcji 7; akceptacja szkicu przez właściciela: 22.11.2026.
 
 **Pytania otwarte**
-- Q1: Rozstrzygnięte w DEC-10. Przed produkcją pozostaje ustalić okres przechowywania i bezpieczną ścieżkę wykonania usunięcia.
+- Q1: Rozstrzygnięte w DEC-10, DEC-13 i DEC-14. Przed przyjęciem prawdziwych kont pozostaje zdefiniować moment zakończenia ligi, kryterium nieaktywności oraz bezpieczną ścieżkę wykonania usunięcia i retencji.
 - Q2: Rozstrzygnięte w DEC-12: MVP nie pokazuje wyniku na żywo. Funkcja widoczna w prototypie pozostaje poza zakresem MVP.
 - Q3: Rozstrzygnięte: termin 29.11.2026, budżet usług 0 zł miesięcznie (DEC-11). Bezpłatny wariant wymaga sprawdzenia warunków dostawców przed publikacją.
 
@@ -200,7 +203,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 
 ## 13. Jak budować z tą specyfikacją
 
-**Zadania właściciela:** polityka usuwania kont została ustalona (DEC-10), a termin i budżet usług określono w Q3 i DEC-11. Przed testem z prawdziwymi osobami lub publikacją przygotować informację o danych, zweryfikować region i aktualne warunki bezpłatnych usług, skonfigurować osobne środowisko produkcyjne oraz sprawdzić reguły dostępu i usuwanie kont. Nie przekazywać agentowi prawdziwych danych ani kluczy produkcyjnych.
+**Zadania właściciela:** skutki usunięcia konta, retencję i docelowe uprawnienia do usuwania ustalono w DEC-10, DEC-13 i DEC-14, a termin i budżet usług w Q3 i DEC-11. Przed testem z prawdziwymi osobami lub publikacją określić moment zakończenia ligi i kryterium nieaktywności, przygotować bezpieczny proces usuwania i retencji oraz informację o danych, zweryfikować region i aktualne warunki bezpłatnych usług, skonfigurować osobne środowisko produkcyjne i sprawdzić reguły dostępu. Nie przekazywać agentowi prawdziwych danych ani kluczy produkcyjnych.
 
 **Faza A — plan:** uruchom agenta na najwyższym poziomie rozumowania i poproś o plan techniczny całego MVP na podstawie `docs/specyfikacja.md`, kart `docs/funkcje/` i `DESIGN.md`. Plan zapisuje się w `docs/plan.md`; technologia pozostaje do wyboru tej fazy.
 
