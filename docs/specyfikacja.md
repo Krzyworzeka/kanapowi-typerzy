@@ -171,6 +171,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - DEC-9: Kontrola prototypu nie jest badaniem użyteczności; wyników kontroli nie uogólnia się na użytkowników. Źródło: właściciel.
 - DEC-10: Usunięcie konta usuwa powiązane typy, a tabela ligi przelicza się bez tego konta. Źródło: właściciel, 28.11.2026.
 - DEC-11: Miesięczny budżet na usługi MVP wynosi 0 zł; korzystać wyłącznie z bezpłatnych planów, bez uruchamiania płatnych zasobów. Źródło: właściciel, 28.11.2026.
+- DEC-12: MVP nie pokazuje wyniku na żywo przed zakończeniem meczu; administrator wpisuje wynik końcowy. Źródło: właściciel, 28.11.2026.
 
 **Założenia do akceptacji**
 - A1: Nick i hasło służą do logowania; e-mail jest wymagany przy rejestracji, ale w MVP nie służy do logowania ani odzyskiwania hasła.
@@ -187,7 +188,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 
 **Pytania otwarte**
 - Q1: Rozstrzygnięte w DEC-10. Przed produkcją pozostaje ustalić okres przechowywania i bezpieczną ścieżkę wykonania usunięcia.
-- Q2: Czy przed zakończeniem meczu w MVP pokazywać wynik na żywo? Prototyp go pokazuje, ale administracyjne wprowadzanie wyników na żywo jest „Później”; do decyzji przed F04. Domyślnie nie pokazywać.
+- Q2: Rozstrzygnięte w DEC-12: MVP nie pokazuje wyniku na żywo. Funkcja widoczna w prototypie pozostaje poza zakresem MVP.
 - Q3: Rozstrzygnięte: termin 29.11.2026, budżet usług 0 zł miesięcznie (DEC-11). Bezpłatny wariant wymaga sprawdzenia warunków dostawców przed publikacją.
 
 ## 12. Pytania otwarte i ryzyka

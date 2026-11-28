@@ -6,7 +6,7 @@ Faza A · 28 listopada 2026. Podstawa: `docs/specyfikacja.md` (§§3–13), kart
 
 - Właściciel wskazał **29 listopada 2026** jako termin MVP i sam przegląda zmiany. Budżet usług wynosi **0 zł miesięcznie** (Q3, DEC-11); nie uruchamiać płatnych zasobów. Przy tak krótkim terminie nie należy deklarować gotowości do publikacji bez odbioru wszystkich kart i kontroli bezpieczeństwa.
 - Ścieżka krytyczna: F00 → F01 → F02 → F03 → F04 → F05 → Faza C. Jedna karta na sesję; po niej aktualizacja planu i README. Jeśli termin wymaga zmniejszenia MVP, właściciel najpierw aktualizuje specyfikację i karty.
-- Q1 rozstrzygnięto: usunięcie konta usuwa jego typy i przelicza tabelę (DEC-10). Q3 rozstrzygnięto: termin 29.11.2026 i bezpłatne usługi (DEC-11). Q2 (wynik na żywo) pozostaje formalnie otwarte; obecny zakres zakłada jego brak. Przed publikacją właściciel rozstrzyga okres przechowywania, bezpieczną ścieżkę usunięcia, region, przetwarzanie danych i kopie.
+- Q1 rozstrzygnięto: usunięcie konta usuwa jego typy i przelicza tabelę (DEC-10). Q3 rozstrzygnięto: termin 29.11.2026 i bezpłatne usługi (DEC-11). Q2 rozstrzygnięto: brak wyniku na żywo w MVP (DEC-12). Przed publikacją właściciel rozstrzyga okres przechowywania, bezpieczną ścieżkę usunięcia, region, przetwarzanie danych i kopie.
 - Dwie migracje F00 są już w `supabase/migrations/`; ich istnienie nie oznacza odbioru całej karty.
 
 ## Architektura
@@ -69,7 +69,7 @@ Stan 28.11.2026: F03 odebrano lokalnie na fikcyjnych kontach. Migracja `20261128
 
 Sprawdzenie F03-KA1–KA6 i N1/N3/N4 przeszło: puste, ujemne, ułamkowe i tekstowe gole są odrzucane; typ trwa po odświeżeniu, może zostać zmieniony przed rozpoczęciem i zostaje odrzucony po rozpoczęciu także przez Data API. Równość z czasem rozpoczęcia jest objęta warunkiem `<=` w wyzwalaczu bazy; praktyczny test wykonano tuż przed i po rozpoczęciu. Dwa fikcyjne konta nie odczytały ani nie zmieniły wzajemnie typów. Podrobiony właściciel został zastąpiony identyfikatorem sesji, zapis punktów odrzucono, a dwa równoległe zapisy dały jeden aktualny rekord. Korekta meczu usunęła poprzedni typ i pozwoliła zapisać nowy. W przeglądarce potwierdzono zapis 2:1 po odświeżeniu, pusty dzień oraz błąd połączenia zachowujący niezapisane 3:2 bez fałszywego sukcesu. Kompilacja i kontrola typów przeszły w kopii bez `.env`; lokalny doradca bezpieczeństwa nie zgłosił ostrzeżeń. Po testach dane fikcyjne usunięto przez reset lokalnej bazy.
 
-Ograniczenia: status meczu po rozpoczęciu jest w F03 uproszczony; wynik i punkty doda F04. Rozstrzygnięcie Q2 o wyniku na żywo należy potwierdzić przed F04; plan zakłada brak wyniku na żywo. Test nie obejmuje produkcyjnej poczty ani środowiska produkcyjnego.
+Ograniczenia: status meczu po rozpoczęciu jest w F03 uproszczony; wynik i punkty doda F04. W MVP nie ma wyniku na żywo (DEC-12). Test nie obejmuje produkcyjnej poczty ani środowiska produkcyjnego.
 
 Unikalna para konto–mecz dopuszcza jeden aktualny typ. RLS pozwala odczytać i zapisać wyłącznie własny rekord; `UPDATE` wymaga `USING` i `WITH CHECK`. Właściciel typu pochodzi z sesji, nie z formularza; klient nie zapisuje punktów. Ograniczenia SQL wymagają dwóch nieujemnych liczb całkowitych. Zapis i zmiana sprawdzają czas bazy oraz blokują wiersz meczu, aby nie ścigały się z korektą terminarza. Od chwili rozpoczęcia meczu zapis jest odrzucany w bazie. Interfejs zachowuje wartości po błędzie sieci, nie ponawia automatycznie i pokazuje sukces dopiero po trwałym zapisie. Odbiór F03-KA1–KA6 i N1/N3/N4 obejmuje dwa konta, chwilę rozpoczęcia, podwójne kliknięcie i brak sieci.
 
