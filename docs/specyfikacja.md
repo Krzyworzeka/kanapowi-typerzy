@@ -122,7 +122,7 @@ Pozycja nie wymaga osobnego rekordu wejściowego: aplikacja wylicza sumę punkt�
 
 **Poziom:** P1 — konta zawierają e-mail, pseudonim i dane logowania.
 
-**Dane osobowe:** nick służy do identyfikacji i prezentacji w rankingu; e-mail do rejestracji i logowania/identyfikacji konta, bez wiadomości w MVP; hasło do uwierzytelnienia i nie może być przechowywane jawnie. Nick widzą inni uczestnicy tabeli; e-mail widzi jego właściciel oraz usługa logowania; typy i punkty widzi właściciel oraz mechanizm rozliczania. Dane ligi i konta przechowuje się przez miesiąc po zakończeniu ligi, jeśli nie są dodawane kolejne spotkania (DEC-13). Usunięcie konta obejmuje jego typy i usuwa je z tabeli (DEC-10). Przed przyjęciem prawdziwych kont trzeba określić, jak stwierdza się koniec ligi i nieaktywność konta, oraz przygotować bezpieczny proces obsługi żądania usunięcia i wykonania retencji; samodzielny ekran usuwania nie należy do MVP (DEC-14).
+**Dane osobowe:** nick służy do identyfikacji i prezentacji w rankingu; e-mail do rejestracji i logowania/identyfikacji konta, bez wiadomości w MVP; hasło do uwierzytelnienia i nie może być przechowywane jawnie. Nick widzą inni uczestnicy tabeli; e-mail widzi jego właściciel oraz usługa logowania; typy i punkty widzi właściciel oraz mechanizm rozliczania. Dane ligi i konta przechowuje się przez miesiąc po zakończeniu ligi, jeśli nie są dodawane kolejne spotkania (DEC-13); zakończenie ligi wymaga upływu daty końca edycji i wpisania wyników wszystkich meczów (DEC-15). Usunięcie konta obejmuje jego typy i usuwa je z tabeli (DEC-10). Konto jest nieaktywne po 90 dniach bez logowania (DEC-16). Przed przyjęciem prawdziwych kont trzeba przygotować bezpieczny proces obsługi żądania usunięcia i wykonania retencji; samodzielny ekran usuwania nie należy do MVP (DEC-14).
 
 **Niezmienniki:**
 - N1: Obstawiacz może odczytywać i zmieniać tylko własne typy; test dwóch kont sprawdza również bezpośrednie próby dostępu poza interfejsem.
@@ -175,6 +175,8 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - DEC-12: MVP nie pokazuje wyniku na żywo przed zakończeniem meczu; administrator wpisuje wynik końcowy. Źródło: właściciel, 28.11.2026.
 - DEC-13: Dane ligi i konta przechowuje się przez miesiąc po zakończeniu ligi, pod warunkiem że nie są dodawane kolejne spotkania. Źródło: właściciel, 28.11.2026.
 - DEC-14: Użytkownik może usunąć własne konto, a administrator może usunąć konto nieaktywne. Funkcje samoobsługowego i administracyjnego usuwania nie są wymagane w MVP; przed przyjęciem prawdziwych kont musi istnieć bezpieczny proces wykonania usunięcia. Źródło: właściciel, 28.11.2026.
+- DEC-15: Liga kończy się dla potrzeb retencji, gdy minęła data końca edycji i wszystkie mecze mają wpisane wyniki. Miesiąc retencji liczy się od udokumentowanego momentu spełnienia obu warunków, pod warunkiem że nie dodano kolejnych spotkań. Źródło: właściciel, 29.11.2026.
+- DEC-16: Konto jest nieaktywne po 90 dniach bez logowania. Źródło: właściciel, 29.11.2026.
 
 **Założenia do akceptacji**
 - A1: Nick i hasło służą do logowania; e-mail jest wymagany przy rejestracji, ale w MVP nie służy do logowania ani odzyskiwania hasła.
@@ -190,7 +192,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - N1–N5 opisane w sekcji 7; akceptacja szkicu przez właściciela: 22.11.2026.
 
 **Pytania otwarte**
-- Q1: Rozstrzygnięte w DEC-10, DEC-13 i DEC-14. Przed przyjęciem prawdziwych kont pozostaje zdefiniować moment zakończenia ligi, kryterium nieaktywności oraz bezpieczną ścieżkę wykonania usunięcia i retencji.
+- Q1: Rozstrzygnięte w DEC-10, DEC-13–DEC-16. Przed przyjęciem prawdziwych kont pozostaje przygotować i sprawdzić bezpieczną ścieżkę wykonania usunięcia i retencji oraz sposób dokumentowania momentu zakończenia ligi.
 - Q2: Rozstrzygnięte w DEC-12: MVP nie pokazuje wyniku na żywo. Funkcja widoczna w prototypie pozostaje poza zakresem MVP.
 - Q3: Rozstrzygnięte: termin 29.11.2026, budżet usług 0 zł miesięcznie (DEC-11). Bezpłatny wariant wymaga sprawdzenia warunków dostawców przed publikacją.
 
@@ -203,7 +205,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 
 ## 13. Jak budować z tą specyfikacją
 
-**Zadania właściciela:** skutki usunięcia konta, retencję i docelowe uprawnienia do usuwania ustalono w DEC-10, DEC-13 i DEC-14, a termin i budżet usług w Q3 i DEC-11. Przed testem z prawdziwymi osobami lub publikacją określić moment zakończenia ligi i kryterium nieaktywności, przygotować bezpieczny proces usuwania i retencji oraz informację o danych, zweryfikować region i aktualne warunki bezpłatnych usług, skonfigurować osobne środowisko produkcyjne i sprawdzić reguły dostępu. Nie przekazywać agentowi prawdziwych danych ani kluczy produkcyjnych.
+**Zadania właściciela:** skutki usunięcia konta, retencję, docelowe uprawnienia do usuwania, koniec ligi i nieaktywność ustalono w DEC-10 oraz DEC-13–DEC-16, a termin i budżet usług w Q3 i DEC-11. Przed testem z prawdziwymi osobami lub publikacją przygotować i sprawdzić bezpieczny proces usuwania i retencji, sposób dokumentowania końca ligi oraz informację o danych, zweryfikować region i aktualne warunki bezpłatnych usług, skonfigurować osobne środowisko produkcyjne i sprawdzić reguły dostępu. Nie przekazywać agentowi prawdziwych danych ani kluczy produkcyjnych.
 
 **Faza A — plan:** uruchom agenta na najwyższym poziomie rozumowania i poproś o plan techniczny całego MVP na podstawie `docs/specyfikacja.md`, kart `docs/funkcje/` i `DESIGN.md`. Plan zapisuje się w `docs/plan.md`; technologia pozostaje do wyboru tej fazy.
 
