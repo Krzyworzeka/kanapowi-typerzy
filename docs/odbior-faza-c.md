@@ -30,6 +30,6 @@
 ## Ograniczenia i decyzja właściciela
 
 1. Testy i migracje dotyczyły wyłącznie lokalnego środowiska. Skrypty integracyjne w ignorowanym katalogu `.tools/` nie są częścią repozytorium; ten raport zapisuje ich wyniki, lecz nie zastępuje ponownego testu w środowisku przedprodukcyjnym.
-2. Nie wykonano pełnej próby odtworzenia danych aplikacji i Auth. W F00 sprawdzono mechanikę kopii na jednym fikcyjnym rekordzie w osobnym schemacie.
-3. Przed publikacją właściciel ustala budżet, okres przechowywania i bezpieczną ścieżkę usunięcia konta, potwierdza region i warunki usług, konfiguruje odrębne sekrety oraz pocztę Auth, przygotowuje informację o danych i sprawdza kopię z odtworzeniem. Wynik na żywo pozostaje poza MVP; Q2 w specyfikacji wymaga formalnego zamknięcia.
+2. Po odbiorze Fazy C wykonano dodatkową próbę odtworzenia fikcyjnych danych aplikacji i Auth w osobnej lokalnej bazie; liczby rekordów, relacje i ranking się zgodziły. Nie odtworzono wszystkich schematów i grantów dostawcy ani nie uruchomiono usługi Auth na bazie próbnej. Szczegóły i ograniczenia są w `docs/kopie-i-odtwarzanie.md`.
+3. Przed publikacją właściciel ustala budżet, okres przechowywania i bezpieczną ścieżkę usunięcia konta, potwierdza region i warunki usług, konfiguruje odrębne sekrety oraz pocztę Auth, przygotowuje informację o danych i sprawdza pełne odtworzenie w osobnym środowisku Supabase. Wynik na żywo pozostaje poza MVP; Q2 w specyfikacji wymaga formalnego zamknięcia.
 4. Właściciel przegląda ten odbiór przed uznaniem MVP za gotowe do publikacji. Do tego czasu nie dopuszczać prawdziwych kont i danych.
