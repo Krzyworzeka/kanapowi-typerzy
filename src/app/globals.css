@@ -250,7 +250,87 @@ h2 {
   font-weight: 700;
 }
 
+.top-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.predictions-panel {
+  max-width: 900px;
+}
+
+.day-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.day-picker input {
+  min-height: 44px;
+  border: 1px solid #52616a;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #fff;
+}
+
+.prediction-list {
+  display: grid;
+  gap: 16px;
+}
+
+.prediction-card {
+  border: 1px solid #dbe4dc;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.prediction-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.prediction-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.prediction-heading span {
+  color: #52616a;
+}
+
+.score-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.saved-label {
+  font-weight: 700;
+}
+
+.success-message {
+  color: #18794e;
+  font-weight: 700;
+}
+
 @media (max-width: 600px) {
+  .top-links {
+    gap: 8px;
+  }
+
+  .day-picker {
+    flex-wrap: wrap;
+  }
+
+  .score-fields,
+  .prediction-heading {
+    display: block;
+  }
+
   .admin-grid {
     grid-template-columns: 1fr;
     gap: 0;

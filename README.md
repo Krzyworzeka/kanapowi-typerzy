@@ -15,7 +15,7 @@ Specyfikacja MVP aplikacji do typowania wyników piłkarskich w jednej wspólnej
 
 ## Budowa
 
-Plan techniczny znajduje się w `docs/plan.md`. F00–F02 odebrano lokalnie 28 listopada 2026 na fikcyjnych danych. Aplikacja Next.js obsługuje konta oraz tworzenie i odczyt terminarza. Migracje Supabase tworzą prywatny schemat, profile z RLS, atomowy przydział trzech ról administratora i tabele mistrzostw, drużyn oraz meczów. Typowanie i wyniki powstaną w kolejnych kartach.
+Plan techniczny znajduje się w `docs/plan.md`. F00–F03 odebrano lokalnie 28 listopada 2026 na fikcyjnych danych. Aplikacja Next.js obsługuje konta, terminarz oraz prywatne typowanie przed rozpoczęciem meczu. Migracje Supabase tworzą prywatny schemat, profile z RLS, atomowy przydział trzech ról administratora oraz tabele mistrzostw, drużyn, meczów i typów. Wyniki i tabela punktów powstaną w kolejnych kartach.
 
 Lokalny interfejs uruchom bez konfiguracji produkcyjnej:
 
@@ -24,7 +24,7 @@ npm ci
 npm run dev
 ```
 
-Aplikacja działa na `http://localhost:3000`; konto jest pod `/konto`, a terminarz pod `/terminarz`. Administrator może utworzyć jedną edycję piłkarską, dodawać drużyny i mecze oraz poprawiać mecze przed rozpoczęciem. Obstawiacz widzi terminarz bez formularzy zapisu. Używaj wyłącznie fikcyjnych danych. Typowanie i wyniki nie są jeszcze obsługiwane.
+Aplikacja działa na `http://localhost:3000`; konto jest pod `/konto`, terminarz pod `/terminarz`, a własne typy pod `/typowanie`. Administrator może utworzyć jedną edycję piłkarską, dodawać drużyny i mecze oraz poprawiać mecze przed rozpoczęciem. Zalogowany uczestnik zapisuje i zmienia wyłącznie własny typ przed rozpoczęciem meczu. Używaj wyłącznie fikcyjnych danych. Wyniki i punkty nie są jeszcze obsługiwane.
 
 Do uruchomienia lokalnej bazy potrzebne są Supabase CLI i Docker Desktop. Na tym komputerze CLI 3.4.0 znajduje się w ignorowanym przez Git katalogu `.tools/supabase/`; z katalogu projektu uruchom w PowerShell:
 

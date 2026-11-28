@@ -65,6 +65,12 @@ Tabele przechowują jedną edycję piłkarską, unikalne nazwy drużyn w edycji 
 
 ## F03 · Typy
 
+Stan 28.11.2026: F03 odebrano lokalnie na fikcyjnych kontach. Migracja `20261128202818_f03_predictions.sql` nadaje klientom tylko potrzebne granty i polityki RLS dla własnego typu. Wyzwalacz przypisuje właściciela z sesji, blokuje wiersz meczu i sprawdza czas bazy po uzyskaniu blokady. Klient nie może zapisać punktów ani zmienić właściciela. Serwerowe API zapisuje jeden typ na parę konto–mecz, a `/typowanie` pokazuje własne wartości dla wybranego dnia.
+
+Sprawdzenie F03-KA1–KA6 i N1/N3/N4 przeszło: puste, ujemne, ułamkowe i tekstowe gole są odrzucane; typ trwa po odświeżeniu, może zostać zmieniony przed rozpoczęciem i zostaje odrzucony po rozpoczęciu także przez Data API. Równość z czasem rozpoczęcia jest objęta warunkiem `<=` w wyzwalaczu bazy; praktyczny test wykonano tuż przed i po rozpoczęciu. Dwa fikcyjne konta nie odczytały ani nie zmieniły wzajemnie typów. Podrobiony właściciel został zastąpiony identyfikatorem sesji, zapis punktów odrzucono, a dwa równoległe zapisy dały jeden aktualny rekord. Korekta meczu usunęła poprzedni typ i pozwoliła zapisać nowy. W przeglądarce potwierdzono zapis 2:1 po odświeżeniu, pusty dzień oraz błąd połączenia zachowujący niezapisane 3:2 bez fałszywego sukcesu. Kompilacja i kontrola typów przeszły w kopii bez `.env`; lokalny doradca bezpieczeństwa nie zgłosił ostrzeżeń. Po testach dane fikcyjne usunięto przez reset lokalnej bazy.
+
+Ograniczenia: status meczu po rozpoczęciu jest w F03 uproszczony; wynik i punkty doda F04. Rozstrzygnięcie Q2 o wyniku na żywo należy potwierdzić przed F04; plan zakłada brak wyniku na żywo. Test nie obejmuje produkcyjnej poczty ani środowiska produkcyjnego.
+
 Unikalna para konto–mecz dopuszcza jeden aktualny typ. RLS pozwala odczytać i zapisać wyłącznie własny rekord; `UPDATE` wymaga `USING` i `WITH CHECK`. Właściciel typu pochodzi z sesji, nie z formularza; klient nie zapisuje punktów. Ograniczenia SQL wymagają dwóch nieujemnych liczb całkowitych. Zapis i zmiana sprawdzają czas bazy oraz blokują wiersz meczu, aby nie ścigały się z korektą terminarza. Od chwili rozpoczęcia meczu zapis jest odrzucany w bazie. Interfejs zachowuje wartości po błędzie sieci, nie ponawia automatycznie i pokazuje sukces dopiero po trwałym zapisie. Odbiór F03-KA1–KA6 i N1/N3/N4 obejmuje dwa konta, chwilę rozpoczęcia, podwójne kliknięcie i brak sieci.
 
 ## F04 · Wyniki i punktacja

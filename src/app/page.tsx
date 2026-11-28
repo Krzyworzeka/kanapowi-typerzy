@@ -12,13 +12,16 @@ export default function HomePage() {
         <h1 id="page-title">Typuj mecze razem ze znajomymi</h1>
         <p>
           Utwórz konto lub zaloguj się, aby przygotować się do wspólnego
-          typowania. Terminarz jest dostępny; typy i tabela punktów pojawią się w kolejnych kartach.
+          typowania. Możesz już zapisywać typy; tabela punktów pojawi się po rozliczeniu meczów.
         </p>
         <Link className="primary-link" href="/konto">
           Przejdź do konta
         </Link>
         <Link className="secondary-link" href="/terminarz">
           Zobacz terminarz
+        </Link>
+        <Link className="secondary-link" href="/typowanie">
+          Twoje typy
         </Link>
       </section>
     </main>

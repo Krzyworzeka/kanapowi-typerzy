@@ -1,6 +1,6 @@
 # F03 · Typowanie
 
-**Status:** do zrobienia · **Priorytet:** MVP-1 · **Złożoność:** wysoka → poziom Wysoki — zapis zależny od czasu rozpoczęcia, prywatność typów i wiele przypadków granicznych.
+**Status:** odebrane lokalnie 28.11.2026 na danych fikcyjnych · **Priorytet:** MVP-1 · **Złożoność:** wysoka → poziom Wysoki — zapis zależny od czasu rozpoczęcia, prywatność typów i wiele przypadków granicznych.
 **Zależy od:** F01, F02 · **Źródło:** brief, prototyp, DEC-2, DEC-4–5, A3–A5, N1, N3–N4.
 
 ## Do przeczytania

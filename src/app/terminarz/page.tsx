@@ -134,7 +134,10 @@ export default function SchedulePage() {
     <main className="shell">
       <header className="topbar">
         <a className="brand" href="/">Kanapowi Typerzy</a>
-        <a href="/konto">Konto</a>
+        <nav className="top-links" aria-label="Nawigacja">
+          <a href="/typowanie">Twoje typy</a>
+          <a href="/konto">Konto</a>
+        </nav>
       </header>
       <section className="panel" aria-labelledby="schedule-title">
         <p className="eyebrow">Wspólna liga</p>

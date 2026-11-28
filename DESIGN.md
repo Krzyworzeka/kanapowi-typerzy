@@ -46,3 +46,10 @@ Interfejs prywatnej ligi sportowej: czytelny, rzeczowy i lekko dynamiczny. Ciemn
 - Mecz wybiera gospodarzy i gości z listy drużyn oraz lokalną datę i godzinę. Korekta otwiera formularz z wartościami meczu i ostrzeżeniem, że istniejące typy zostaną usunięte. Nie ma przycisku usuwania meczu.
 - Błędy są przy polach lub formularzu, nie czyszczą wpisanych wartości. Podczas zapisu akcja jest nieaktywna; sukces i odświeżony terminarz pojawiają się dopiero po odpowiedzi serwera. Nieistniejące i podwójne godziny zmiany czasu wymagają wybrania innej godziny.
 - Formularze i listy składają się w jedną kolumnę na wąskim ekranie. Pola i przyciski mają co najmniej 44 px wysokości, widoczny fokus i tekst co najmniej 16 px.
+
+## E4 · Typowanie meczów
+
+- Widok „Twoje typy” pokazuje wybrany dzień w polskiej strefie czasu oraz mecze tego dnia. Nawigacja dnia jest widoczna, a pusty dzień i niegotowy terminarz mają osobne komunikaty.
+- Przy otwartym meczu są dwa podpisane pola na gole gospodarzy i gości oraz osobny przycisk zapisu. Widać wyłącznie własny zapis; po rozpoczęciu meczu pola i zapis są zablokowane.
+- Nieprawidłowa liczba wskazuje odpowiednie pole. Błąd sieci i odrzucenie zapisu pozostawiają wartości, nie pokazują sukcesu i pozwalają ręcznie ponowić. Przycisk jest nieaktywny podczas żądania, aby podwójne kliknięcie nie tworzyło dwóch operacji.
+- Typografia, białe karty, granat, limonka i widoczny fokus pozostają zgodne z E1–E3. Na wąskim ekranie pola i akcja układają się pionowo, bez przewijania poziomego.
