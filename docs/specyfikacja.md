@@ -1,0 +1,217 @@
+# Specyfikacja MVP: Kanapowi Typerzy
+
+Wersja 1 · 22 listopada 2026 · Źródła: `brief.md`, `docs/plan-testu.md`, `prototyp/index.html`, `DESIGN.md`, odpowiedzi właściciela w rozmowie.
+
+## 1. Cel i użytkownicy
+
+Kanapowi Typerzy to aplikacja do typowania wyników meczów piłkarskich w czasie mistrzostw. Administratorzy przygotowują mistrzostwa, drużyny i terminarz oraz wpisują wyniki. Obstawiacze podają typy przed rozpoczęciem meczu, a po jego zakończeniu widzą punkty i pozycję w tabeli wspólnej ligi. Pierwsza wersja ma obsłużyć jedne mistrzostwa i jedną ligę; ligi prywatne i zespołowe są poza MVP.
+
+## 2. Co pokazały testy
+
+Nie przeprowadzono testów użyteczności z uczestnikami. Dostępne wyniki pochodzą z kontroli prototypu, nie z testów z ludźmi.
+
+| ID | Obserwacja | Wniosek | Decyzja | Gdzie |
+|---|---|---|---|---|
+| W1 | Kontrola: widok typowania otwiera się na bieżącej dacie, pokazuje „Dziś” i status „W toku”. | Prototyp prezentuje te stany. Nie potwierdza zrozumiałości dla obstawiaczy. | Bez zmian; sprawdzić użyteczność w późniejszym teście. | E4, F04 |
+| W2 | Kontrola: widok wyników pokazuje mecze zakończone, nadchodzące i trwające. | Prototyp rozróżnia statusy spotkań. | Zachować w MVP. | E5, F04 |
+| W3 | Kontrola: kwalifikacje pokazują lidera, dalsze miejsca i aktywnego obstawiacza. | Widok działa na danych przykładowych; nie potwierdza rankingu na danych wspólnej ligi. | Tabela wspólnej ligi jest w MVP z decyzji właściciela; rozbudowane kwalifikacje są „Później”. | E6, F05 |
+| W4 | Kontrola: składnia JavaScript prototypu jest poprawna. | Kontrola składni przeszła. | Bez zmian. | prototyp |
+
+**Ryzyko:** nie wiadomo jeszcze, czy obstawiacze samodzielnie znajdą terminarz, zrozumieją blokadę typowania i poprawnie odczytają tabelę. Należy to sprawdzić w testach z docelowymi uczestnikami przed publikacją.
+
+## 3. Zakres MVP
+
+**Główna ścieżka:** administrator zakłada edycję mistrzostw, wpisuje drużyny, mecze i wyniki; obstawiacz tworzy konto, typuje otwarte spotkania i śledzi punkty w tabeli wspólnej ligi.
+
+**Czas na pierwszą wersję:** właściciel chce gotowego produktu jak najszybciej; dokładny limit czasu nie został określony. Plan techniczny powinien potwierdzić kolejność i rozmiar prac.
+
+**W MVP:**
+- Rejestracja i logowanie za pomocą unikalnego nicku i hasła; wymagany e-mail.
+- Rola administratora dla pierwszych trzech zalogowanych kont.
+- Jedna edycja mistrzostw: nazwa, rok, dyscyplina (piłka nożna) oraz daty od–do.
+- Katalog nazw drużyn i terminarz meczów z datą i godziną.
+- Typowanie wyniku gospodarzy i gości do chwili rozpoczęcia meczu.
+- Wpisywanie i poprawianie końcowych wyników przez administratora; automatyczne naliczanie i aktualizacja punktów.
+- Podgląd terminarza, statusów meczów, własnych punktów i tabeli ligi.
+
+**Później:**
+- Prywatne ligi, dołączanie przez nick lub zaproszenie, akceptowanie członków i limity uczestników — poza pierwszym zakresem jednej ligi.
+- Ligi zespołowe i nazwy zespołów — zależą od funkcji grupowych.
+- Wiele mistrzostw, schemat rozgrywek, inne dyscypliny i konfigurowalne punktacje — właściciel ogranicza MVP do jednej edycji i piłki nożnej.
+- Wyniki na żywo, automatyczne wyniki z API, karne, przypomnienia, odznaki, płatności i nagrody — niepotrzebne do podstawowej ścieżki.
+- Reset/zmiana hasła i późniejsze nadawanie uprawnień administratora przez innych adminów — wskazane przez właściciela jako przyszła faza.
+- Dodatkowy tie-break w tabeli — w MVP wspólne miejsce.
+
+## 4. Role i uprawnienia
+
+| Rola | Co widzi | Co tworzy | Co zmienia | Co usuwa |
+|---|---|---|---|---|
+| Niezalogowany | Ekrany logowania i rejestracji | Konto przez rejestrację | Własne dane rejestracyjne przed zapisem | Nie dotyczy |
+| Obstawiacz | Terminarz, statusy i wyniki meczów, własne typy, własne punkty i tabelę ligi | Własne typy | Własny typ przed rozpoczęciem meczu | Własny typ zgodnie z regułą korekty meczu; konta — Q1 |
+| Administrator | Wszystkie dane meczów i tabela | Mistrzostwa, drużyny, mecze i wyniki | Mecze przed rozpoczęciem; wyniki po meczu | Nie usuwa kont. Usunięcie meczu — A6 |
+
+Pierwsze trzy zalogowane konta uzyskują rolę administratora (DEC-3). Każda późniejsza zmiana roli wymaga uprawnionego procesu administracyjnego, który jest poza MVP.
+
+## 5. Ekrany i ścieżki
+
+| ID | Ekran | Rola | Z prototypu | Funkcje |
+|---|---|---|---|---|
+| E1 | Rejestracja i logowanie | Wszyscy | Nowy | F01 |
+| E2 | Panel mistrzostw | Administrator | Nowy | F02 |
+| E3 | Drużyny i terminarz | Administrator | Nowy | F02 |
+| E4 | Typowanie meczów | Obstawiacz | Zachowany i rozszerzony o konta oraz trwały zapis | F03 |
+| E5 | Wyniki meczów | Obstawiacz | Zachowany | F04 |
+| E6 | Tabela ligi | Obstawiacz | Widok prototypu dostosowany do wspólnej ligi | F05 |
+| E7 | Wpisanie/poprawa wyniku | Administrator | Nowy formularz dla roli administratora | F04 |
+
+Administrator tworzy mistrzostwa, dodaje drużyny, układa mecze i po spotkaniach wpisuje wyniki. Obstawiacz rejestruje konto, wybiera dostępny mecz, zapisuje wynik typowany, a po zakończeniu spotkań sprawdza punkty i tabelę. Szczegóły stanów pustych, walidacji i błędów są w kartach.
+
+## 6. Model danych
+
+### Konto
+Konto reprezentuje administratora lub obstawiacza.
+
+| Pole | Znaczenie | Typ | Wymagane | Przykład fikcyjny | Kategoria | Kto ustawia | Kto widzi |
+|---|---|---|---|---|---|---|---|
+| nick | Publiczna nazwa konta, unikalna | tekst | tak | `Typer-17` | osobowe/pseudonim | użytkownik | użytkownik, administratorzy, uczestnicy tabeli |
+| e-mail | Kontakt i identyfikacja rejestracji | tekst | tak | `typer17@example.test` | osobowe | użytkownik | użytkownik; administrator nie przegląda go w funkcjach MVP |
+| hasło | Sekret logowania przechowywany przez usługę logowania w postaci zabezpieczonej | sekret | tak | nie używać prawdziwej wartości | sekret | użytkownik/usługa logowania | nikt w postaci jawnej |
+| rola | Administrator albo obstawiacz | wybór | tak | obstawiacz | uprawnienia | aplikacja przy rejestracji | właściciel konta i aplikacja |
+
+### Mistrzostwa
+
+| Pole | Znaczenie | Typ | Wymagane | Przykład fikcyjny | Kategoria | Kto ustawia | Kto widzi |
+|---|---|---|---|---|---|---|---|
+| nazwa | Nazwa edycji | tekst | tak | Puchar Przykładowy | publiczne | administrator | wszyscy |
+| rok | Rok edycji | liczba całkowita | tak | 2026 | publiczne | administrator | wszyscy |
+| dyscyplina | Sport obsługiwany w tej edycji | wybór | tak | piłka nożna | publiczne | administrator | wszyscy |
+| data początku, data końca | Okres mistrzostw | daty | tak | 2026-06-01, 2026-06-30 | publiczne | administrator | wszyscy |
+
+### Drużyna
+
+| Pole | Znaczenie | Typ | Wymagane | Przykład fikcyjny | Kategoria | Kto ustawia | Kto widzi |
+|---|---|---|---|---|---|---|---|
+| nazwa | Nazwa drużyny w terminarzu | tekst | tak | Błękitne Lisy | publiczne | administrator | wszyscy |
+
+### Mecz
+
+| Pole | Znaczenie | Typ | Wymagane | Przykład fikcyjny | Kategoria | Kto ustawia | Kto widzi |
+|---|---|---|---|---|---|---|---|
+| gospodarze, goście | Drużyny spotkania | odwołanie do Drużyny | tak | Błękitne Lisy, Złote Żurawie | publiczne | administrator | wszyscy |
+| rozpoczęcie | Data i godzina meczu w polskiej strefie czasu | data i godzina | tak | 2026-06-10 18:00 | publiczne | administrator | wszyscy |
+| wynik gospodarzy, wynik gości | Wynik końcowy po dogrywce | nieujemne liczby całkowite | po meczu | 2, 1 | publiczne | administrator | wszyscy po zakończeniu |
+| status | Nadchodzący, w toku albo zakończony | wybór | tak | nadchodzący | publiczne | aplikacja na podstawie czasu i wyniku | wszyscy |
+
+### Typ
+
+| Pole | Znaczenie | Typ | Wymagane | Przykład fikcyjny | Kategoria | Kto ustawia | Kto widzi |
+|---|---|---|---|---|---|---|---|
+| obstawiacz | Właściciel typu | odwołanie do Konto | tak | Typer-17 | osobowe/pseudonim | aplikacja z sesji | właściciel; aplikacja rozlicza prywatnie |
+| mecz | Spotkanie, którego dotyczy typ | odwołanie do Mecz | tak | Błękitne Lisy–Złote Żurawie | publiczne | obstawiacz | właściciel, aplikacja |
+| typ gospodarzy, typ gości | Przewidywane gole | nieujemne liczby całkowite | po jednym wymaganym | 2, 1 | typ obstawiającego | obstawiacz | właściciel; nie inni obstawiacze przed i po meczu |
+| punkty | Wynik rozliczenia | liczba całkowita | po zakończeniu | 5 | wynik | aplikacja | właściciel, tabela pokazuje sumę |
+
+### Tabela ligi
+
+Pozycja nie wymaga osobnego rekordu wejściowego: aplikacja wylicza sumę punktów obstawiacza z rozliczonych typów. Pokazuje publiczny nick, miejsce i sumę punktów. Punkty za dokładne trafienia i inne statystyki szczegółowe nie są w MVP rozstrzygnięciem remisu.
+
+**Powiązania i usuwanie:** Mistrzostwa mają wiele drużyn i meczów; mecz ma dwa odwołania do drużyn; konto może mieć wiele typów; typ wskazuje jedno konto i jeden mecz. Usunięcie konta i jego typów wymaga polityki Q1. Usuwanie drużyny lub mistrzostw po utworzeniu meczów jest niedostępne w MVP. Duplikaty nicków, e-maili i par drużyn w jednym meczu są odrzucane. Ta sama para drużyn może spotkać się ponownie w innym terminie.
+
+## 7. Ochrona danych i bezpieczeństwo
+
+**Poziom:** P1 — konta zawierają e-mail, pseudonim i dane logowania.
+
+**Dane osobowe:** nick służy do identyfikacji i prezentacji w rankingu; e-mail do rejestracji i logowania/identyfikacji konta, bez wiadomości w MVP; hasło do uwierzytelnienia i nie może być przechowywane jawnie. Nick widzą inni uczestnicy tabeli; e-mail widzi jego właściciel oraz usługa logowania; typy i punkty widzi właściciel oraz mechanizm rozliczania. Okres przechowywania i usuwanie konta pozostają Q1.
+
+**Niezmienniki:**
+- N1: Obstawiacz może odczytywać i zmieniać tylko własne typy; test dwóch kont sprawdza również bezpośrednie próby dostępu poza interfejsem.
+- N2: Roli administratora nie może ustawić ani zmienić użytkownik; przypisuje ją aplikacja przy pierwszych trzech kontach. Test obejmuje rejestrację i próbę podrobienia roli.
+- N3: Typu nie można utworzyć ani zmienić od chwili rozpoczęcia meczu; test sprawdza zapis bezpośredni przy rozpoczęciu i po rozpoczęciu.
+- N4: Wynik meczu i typy są nieujemnymi liczbami całkowitymi; test odrzuca tekst, liczbę ujemną i ułamek.
+- N5: E-mail, hasło i typy innych osób nie są ujawniane w tabeli, logach ani komunikatach błędów; test sprawdza widok publiczny i logi na fikcyjnych danych.
+
+**Zasady dla agentów:** używać wyłącznie fikcyjnych kont i danych; oddzielić środowisko testowe od produkcyjnego; nie odczytywać `.env` ani kluczy produkcyjnych; nie ujawniać e-maili, haseł i cudzych typów; egzekwować role i własność danych po stronie serwera/bazy, nie tylko w interfejsie; nie logować danych osobowych. Reguły dostępu sprawdzać na dwóch fikcyjnych kontach.
+
+**Usługi zewnętrzne:** dostawca logowania, baza i hosting zostaną wskazane w Fazie A; region przetwarzania, warunki usługi i ewentualne podmioty przetwarzające są do sprawdzenia przed produkcją. Dane prawdziwych użytkowników dopiero po skonfigurowaniu i sprawdzeniu środowiska produkcyjnego, informacji o danych i sposobu usuwania kont.
+
+**Lista weryfikacji:** dla każdej karty potwierdzić jej kryteria, N1–N5, test dostępu dwóch kont, walidację po stronie serwera/bazy, brak prawdziwych danych i sekretów w repozytorium, zgodność z `DESIGN.md` oraz brak zmian poza zakresem karty.
+
+## 8. Założenia techniczne
+
+Dobór technologii, dostawców i architektury należy do Fazy A. Wymagany jest współdzielony zapis danych dla wielu użytkowników oraz usługa uwierzytelniania; własny mechanizm przechowywania haseł nie wchodzi w zakres. Interfejs po polsku, docelowo komputerowy zgodnie z prototypem, z układem czytelnym również na węższym ekranie.
+
+**Plan techniczny rozstrzyga:** architekturę i stos; dostawcę logowania/bazy/hostingu; region przechowywania danych, koszty i limity aktualnych planów; sposób bezpiecznego przydzielenia dokładnie pierwszych trzech ról admina; blokadę typowania względem serwerowego czasu rozpoczęcia; wdrażanie zmian modelu danych; sposób tworzenia i odtwarzania kopii danych. Nie wysyłać e-maili w MVP poza wymaganiami usługi logowania.
+
+## 9. Wymagania ogólne
+
+Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komunikaty bez żargonu. Tekst podstawowy co najmniej 16 px, kontrast WCAG AA, cel klikalny co najmniej 44×44 px, widoczny fokus klawiatury. Błędy walidacji wskazują pole i pozostawiają wpisane dane. Przy błędzie zapisu użytkownik widzi komunikat i może ponowić; sukces pojawia się dopiero po potwierdzonym zapisie. Brak sieci nie może udawać zapisanego typu. Uzupełnić `DESIGN.md` o rejestrację/logowanie, administrowanie terminarzem, wpisywanie wyniku, tabelę i błędy zapisu przed implementacją.
+
+## 10. Funkcje
+
+| ID | Funkcja | Priorytet | Złożoność → poziom | Zależy od | Karta |
+|---|---|---|---|---|---|
+| F00 | Fundament i zabezpieczenia | MVP-1 | wysoka → Wysoki | — | `docs/funkcje/F00-fundament.md` |
+| F01 | Konta i role | MVP-1 | wysoka → Wysoki | F00 | `docs/funkcje/F01-konta-i-role.md` |
+| F02 | Mistrzostwa, drużyny i terminarz | MVP-1 | średnia → Średni | F00, F01 | `docs/funkcje/F02-terminarz.md` |
+| F03 | Typowanie | MVP-1 | wysoka → Wysoki | F01, F02 | `docs/funkcje/F03-typowanie.md` |
+| F04 | Wyniki i punktacja | MVP-1 | wysoka → Wysoki | F02, F03 | `docs/funkcje/F04-wyniki-i-punktacja.md` |
+| F05 | Tabela ligi | MVP-1 | średnia → Średni | F04 | `docs/funkcje/F05-tabela.md` |
+
+## 11. Decyzje i założenia
+
+**Decyzje**
+- DEC-1: MVP obejmuje jedną wspólną ligę i jedne mistrzostwa w piłce nożnej; prywatne/zespołowe ligi oraz inne dyscypliny są później. Źródło: właściciel.
+- DEC-2: Punktacja: 5 za dokładny wynik, 2 za trafnego zwycięzcę przy innym wyniku, 3 za niedokładny remis, 0 za nietrafione rozstrzygnięcie. Źródło: brief, potwierdzenie właściciela.
+- DEC-3: Pierwsze trzy zalogowane konta są administratorami; późniejsze nadawanie roli przez adminów jest później. Źródło: właściciel.
+- DEC-4: Typowanie i zmiana typu zamykają się z chwilą rozpoczęcia meczu. Źródło: brief, potwierdzenie właściciela.
+- DEC-5: Poprawienie danych meczu przed rozpoczęciem usuwa wszystkie typy meczu; poprawienie wyniku aktualizuje punkty. Źródło: właściciel.
+- DEC-6: Wynik końcowy obejmuje dogrywkę; rzuty karne są pomijane. Źródło: właściciel.
+- DEC-7: Remis punktowy oznacza wspólne miejsce. Źródło: właściciel.
+- DEC-8: Dobór technologii jest decyzją Fazy A. Źródło: właściciel.
+- DEC-9: Kontrola prototypu nie jest badaniem użyteczności; wyników kontroli nie uogólnia się na użytkowników. Źródło: właściciel.
+
+**Założenia do akceptacji**
+- A1: Nick i hasło służą do logowania; e-mail jest wymagany przy rejestracji, ale w MVP nie służy do logowania ani odzyskiwania hasła.
+- A2: Pierwszeństwo administratora oznacza trzy pierwsze konta utworzone/zalogowane; przy równoległych rejestracjach system przypisuje dokładnie trzy role atomowo.
+- A3: Po korekcie meczu obstawiacze mogą ponownie wpisać typ do nowego czasu rozpoczęcia.
+- A4: Daty i godziny terminarza używają strefy `Europe/Warsaw`.
+- A5: Wynik składa się z nieujemnych liczb całkowitych, nie obejmuje karnych.
+- A6: Usunięcie meczu przez administratora nie jest dostępne w MVP; błędnie utworzony mecz przed rozpoczęciem należy poprawić.
+- A7: Remisy w tabeli stosują miejsca współdzielone z pominięciem numeru następnej pozycji (1, 1, 3).
+- A8: Propozycja przyszłego tie-breaku: liczba dokładnych wyników, potem liczba trafnych rozstrzygnięć, a przy dalszym remisie nadal wspólne miejsce. Nie obowiązuje w MVP.
+
+**Niezmienniki**
+- N1–N5 opisane w sekcji 7; akceptacja szkicu przez właściciela: 22.11.2026.
+
+**Pytania otwarte**
+- Q1: Jaka ma być polityka usuwania konta i związanych typów? Blokuje przyjęcie prawdziwych kont do produkcji; przed publikacją.
+- Q2: Czy przed zakończeniem meczu w MVP pokazywać wynik na żywo? Prototyp go pokazuje, ale administracyjne wprowadzanie wyników na żywo jest „Później”; do decyzji przed F04. Domyślnie nie pokazywać.
+- Q3: Jaki dokładny limit czasu/kosztu obejmuje „jak najszybciej”? Wpływa na plan i może wymagać przesunięcia funkcji; przed Fazą A.
+
+## 12. Pytania otwarte i ryzyka
+
+- R1: Brak testu użyteczności z obstawiaczami — ryzyko problemów z typowaniem i odczytem tabeli. Ograniczenie: testować na fikcyjnych danych przed publikacją.
+- R2: Przydział pierwszych trzech adminów jest wrażliwy na równoczesne rejestracje. Ograniczenie: decyzję wdrożyć w sposób atomowy i sprawdzić testem współbieżności.
+- R3: Brak terminu i budżetu może zmienić rozmiar MVP. Ograniczenie: Faza A przygotowuje kolejność oraz wskazuje elementy do przesunięcia.
+- R4: Prywatne ligi i ligi zespołowe mogą zmienić model uprawnień. Ograniczenie: nie implementować ich jako ukrytej części MVP; zaplanować osobno.
+
+## 13. Jak budować z tą specyfikacją
+
+**Zadania właściciela:** przed F00 ustalić politykę usuwania kont (Q1); przed Fazą A podać dostępny termin/budżet (Q3) i wskazać narzędzie agenta programującego oraz osoby przeglądające projekt. Przed testem z prawdziwymi osobami lub publikacją przygotować informację o danych, zweryfikować region i aktualne warunki usług, skonfigurować osobne środowisko produkcyjne oraz sprawdzić reguły dostępu i usuwanie kont. Nie przekazywać agentowi prawdziwych danych ani kluczy produkcyjnych.
+
+**Faza A — plan:** uruchom agenta na najwyższym poziomie rozumowania i poproś o plan techniczny całego MVP na podstawie `docs/specyfikacja.md`, kart `docs/funkcje/` i `DESIGN.md`. Plan zapisuje się w `docs/plan.md`; technologia pozostaje do wyboru tej fazy.
+
+**Faza B — budowa:** buduj jedną kartę na sesję, zaczynając od F00. Agent czyta `AGENTS.md`, kartę, wskazaną część `docs/plan.md` oraz wymienione pliki. Po każdej karcie aktualizuje plan i README.
+
+**Faza C — weryfikacja:** agent na najwyższym poziomie sprawdza każdą kartę względem jej kryteriów i niezmienników, a na końcu całe MVP. Następnie wykonaj test użyteczności z kilkoma obstawiaczami na danych fikcyjnych.
+
+| Plik | Zawartość |
+|---|---|
+| `brief.md`, `docs/brief.md` | Brief prototypu; źródło problemu i początkowego zakresu |
+| `DESIGN.md` | Kierunek wizualny, do rozszerzenia o nowe stany |
+| `prototyp/index.html` | Referencja przepływu obstawiacza i fikcyjnych danych |
+| `docs/specyfikacja.md` | Specyfikacja MVP i decyzje produktowe |
+| `docs/funkcje/F00–F05` | Karty budowy funkcji |
+| `AGENTS.md`, `CLAUDE.md` | Zasady ochrony danych i wspólne instrukcje agentów |
+| `README.md` | Uruchamianie i przegląd projektu, aktualizowany podczas budowy |
+| `docs/wnioski-z-testow.md` | Kontrola prototypu; bez wyników badań z uczestnikami |
