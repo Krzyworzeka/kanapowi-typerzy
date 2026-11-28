@@ -1,0 +1,35 @@
+# Faza C · Lokalny odbiór techniczny MVP
+
+**Data:** 28.11.2026
+
+**Zakres:** F00–F05, N1–N5, fikcyjne konta i mecze, lokalny Supabase oraz odizolowana kompilacja Next.js bez `.env`.
+
+**Wynik:** lokalny odbiór techniczny przeszedł. Właściciel projektu nie zatwierdził jeszcze publikacji ani użycia prawdziwych danych.
+
+## Sprawdzone karty
+
+| Karta | Wynik i dowód |
+|---|---|
+| F00 | Projekt kompiluje się w odizolowanej kopii bez `.env`; plik `.env` nie jest śledzony przez Git. Testy używały wyłącznie lokalnego Supabase i adresów `example.test`; próba kopii i odtworzenia z F00 jest opisana w `docs/kopie-i-odtwarzanie.md`. |
+| F01 | Cztery równoległe rejestracje dały dokładnie trzy role administratora i jedną obstawiacza. Odrzucono podrobioną rolę, duplikaty, zmianę roli i odczyt cudzego profilu oraz e-maila. Ponowiono lokalny test F01 z wynikiem pozytywnym. |
+| F02 | Ponowiony test lokalny sprawdził walidację dat i drużyn, polską strefę czasu, odmowę zapisu przez obstawiacza, korektę meczu z dwoma typami i blokadę korekty rozpoczętego spotkania. Wszystkie asercje przeszły po aktualizacji ignorowanego skryptu testowego do zapisu typów przez sesje kont. |
+| F03 | Ponowiony test sprawdził własność typów dwóch kont, błędne gole, podwójny zapis, korektę terminarza oraz odmowę zapisu przez API i Data API po rozpoczęciu. Wszystkie asercje przeszły. |
+| F04 | Ponowiony test sprawdził 5/3/2/0 punktów, statusy, odrzucenie wyniku przed rozpoczęciem i zapisu przez obstawiacza, błędne wartości oraz przeliczenie wszystkich punktów po korekcie. Wszystkie asercje przeszły. |
+| F05 | Ponowiony test sprawdził sumy 10, 10, 7 i miejsca 1, 1, 3, zmianę rankingu po korekcie, odmowę dostępu anonimowego oraz odpowiedź z samymi polami `place`, `nick`, `total_points`. W wycofywanej transakcji usunięcie fikcyjnego konta zmniejszyło liczbę wierszy tabeli z 3 do 2 i przeliczyło sumy. |
+
+## Niezmienniki i interfejs
+
+- **N1:** RLS i testy dwóch kont odrzuciły odczyt i zmianę cudzego typu.
+- **N2:** równoległy przydział ról dał dokładnie trzech administratorów; podrobiona rola i bezpośrednia zmiana zostały odrzucone.
+- **N3:** wyzwalacz bazy odrzucił zapis typu od czasu rozpoczęcia, także przez Data API.
+- **N4:** API i baza odrzuciły tekst, liczby ujemne i ułamkowe w typach lub wynikach.
+- **N5:** API tabeli i bezpośrednie RPC zwróciły tylko publiczne pola, RLS ukrył cudze typy, a test lokalnego procesu Next.js nie znalazł fikcyjnego nicku, e-maila ani hasła w jego logach lub odpowiedziach błędów. Logów dostawców zewnętrznych nie objęto tą kontrolą.
+- Klawiatura przenosi fokus na nawigację; widoczny obrys potwierdzono w przeglądarce. Przy szerokości 390 px ekrany konta, terminarza, typowania, wyników i tabeli nie miały poziomego przewijania; tekst podstawowy miał 16 px. To kontrola wybranych stanów, nie pełny audyt dostępności.
+- Lokalny doradca bezpieczeństwa Supabase nie zgłosił ostrzeżeń. Learning F02 o jawnym `turbopack.root` odpowiada używanej odizolowanej kompilacji i nie zawiera danych osobowych. `trail check` nie wykazał konfliktów.
+
+## Ograniczenia i decyzja właściciela
+
+1. Testy i migracje dotyczyły wyłącznie lokalnego środowiska. Skrypty integracyjne w ignorowanym katalogu `.tools/` nie są częścią repozytorium; ten raport zapisuje ich wyniki, lecz nie zastępuje ponownego testu w środowisku przedprodukcyjnym.
+2. Nie wykonano pełnej próby odtworzenia danych aplikacji i Auth. W F00 sprawdzono mechanikę kopii na jednym fikcyjnym rekordzie w osobnym schemacie.
+3. Przed publikacją właściciel ustala budżet, okres przechowywania i bezpieczną ścieżkę usunięcia konta, potwierdza region i warunki usług, konfiguruje odrębne sekrety oraz pocztę Auth, przygotowuje informację o danych i sprawdza kopię z odtworzeniem. Wynik na żywo pozostaje poza MVP; Q2 w specyfikacji wymaga formalnego zamknięcia.
+4. Właściciel przegląda ten odbiór przed uznaniem MVP za gotowe do publikacji. Do tego czasu nie dopuszczać prawdziwych kont i danych.

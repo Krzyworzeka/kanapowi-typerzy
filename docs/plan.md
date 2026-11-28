@@ -101,6 +101,8 @@ Udostępnić wyłącznie nick, sumę punktów i miejsce. Agregacja w bazie sumuj
 
 ## Odbiór i publikacja
 
+Weryfikacja techniczna Fazy C została wykonana lokalnie 28.11.2026; wyniki F00–F05, N1–N5 i ograniczenia są w `docs/odbior-faza-c.md`. Właściciel nadal przegląda wynik przed uznaniem MVP za gotowe. Publikacja i prawdziwe dane pozostają wstrzymane do decyzji i działań z punktu 3 poniżej.
+
 1. Po każdej karcie agent podaje właścicielowi listę zmienionych plików, sprawdzonych kryteriów i ograniczeń. Uruchamia testy wymagane przez kartę na fikcyjnych danych. Przed commitem uruchamia `trail check`; learning proponuje tylko w sytuacjach opisanych w `AGENTS.md`.
 2. Faza C sprawdza każdą kartę i N1–N5: bezpośrednie żądania dwóch fikcyjnych kont i `anon`, współbieżność przydziału ról, granicę czasu meczu, transakcyjną korektę wyniku, brak ujawnienia danych w odpowiedziach i logach, działanie klawiaturą oraz wąski ekran. Właściciel przegląda wynik przed uznaniem MVP za gotowe.
 3. Przed publikacją właściciel ustala budżet, okres przechowywania i bezpieczną ścieżkę usunięcia według DEC-10, potwierdza region i aktualne warunki usług, konfiguruje odrębne sekrety, pocztę Auth, informację o danych oraz kopie i próbę odtworzenia. Rzeczywiste konta można dopuścić dopiero po tej kontroli.

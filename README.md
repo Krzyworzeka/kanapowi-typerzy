@@ -10,12 +10,13 @@ Specyfikacja MVP aplikacji do typowania wyników piłkarskich w jednej wspólnej
 - `docs/specyfikacja.md` — zakres MVP, model danych, decyzje i wymagania.
 - `docs/funkcje/` — karty funkcji F00–F05.
 - `docs/wnioski-z-testow.md` — wyniki kontroli prototypu; brak badań użyteczności z ludźmi.
+- `docs/odbior-faza-c.md` — lokalny odbiór techniczny MVP i warunki przed publikacją.
 - `AGENTS.md` i `CLAUDE.md` — wspólne zasady pracy agentów.
 - Wnioski z pracy z agentem: `.trail/learnings/` (Trail-code).
 
 ## Budowa
 
-Plan techniczny znajduje się w `docs/plan.md`. F00–F05 odebrano lokalnie 28 listopada 2026 na fikcyjnych danych. Aplikacja Next.js obsługuje konta, terminarz, prywatne typowanie, wyniki końcowe z punktacją i wspólną tabelę ligi. Migracje Supabase tworzą prywatny schemat, profile z RLS, atomowy przydział trzech ról administratora oraz tabele mistrzostw, drużyn, meczów i typów. Przed publikacją pozostają odbiór całości oraz decyzje operacyjne opisane w planie.
+Plan techniczny znajduje się w `docs/plan.md`. F00–F05 i techniczna weryfikacja Fazy C przeszły lokalnie 28 listopada 2026 na fikcyjnych danych. Aplikacja Next.js obsługuje konta, terminarz, prywatne typowanie, wyniki końcowe z punktacją i wspólną tabelę ligi. Migracje Supabase tworzą prywatny schemat, profile z RLS, atomowy przydział trzech ról administratora oraz tabele mistrzostw, drużyn, meczów i typów. Przed publikacją pozostają przegląd właściciela i decyzje operacyjne opisane w planie.
 
 Lokalny interfejs uruchom bez konfiguracji produkcyjnej:
 
