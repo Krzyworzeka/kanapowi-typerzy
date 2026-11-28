@@ -15,7 +15,7 @@ Specyfikacja MVP aplikacji do typowania wyników piłkarskich w jednej wspólnej
 
 ## Budowa
 
-Plan techniczny znajduje się w `docs/plan.md`. F00 odebrano 28 listopada 2026; następną kartą jest F01. Szkielet Next.js i TypeScript służy do uruchamiania interfejsu; konta i zapisy pojawią się w kolejnych kartach. Migracje Supabase w `supabase/migrations/` zakładają prywatny schemat, ograniczają prawo tworzenia obiektów i blokują publiczne wywołanie funkcji wyzwalacza RLS. Zostały zastosowane do odrębnego projektu testowego 28 listopada 2026. Nie zawierają jeszcze tabel aplikacji.
+Plan techniczny znajduje się w `docs/plan.md`. F00 odebrano 28 listopada 2026; F01 jest gotowa do ręcznego odbioru. Aplikacja Next.js obsługuje rejestrację, logowanie nickiem, sesję i wylogowanie. Migracje Supabase tworzą prywatny schemat oraz tabelę profili z RLS i atomowym przydziałem trzech ról administratora. Terminarz i typowanie powstaną w kolejnych kartach.
 
 Lokalny interfejs uruchom bez konfiguracji produkcyjnej:
 
@@ -24,7 +24,7 @@ npm ci
 npm run dev
 ```
 
-Aplikacja działa na `http://localhost:3000`. Nie wpisuj prawdziwych danych; obecny ekran nie zapisuje kont ani typów.
+Aplikacja działa na `http://localhost:3000`; ekran konta jest pod `/konto`. Używaj wyłącznie fikcyjnych danych. Konto zapisuje się w lokalnym Supabase, typy jeszcze nie są obsługiwane.
 
 Do uruchomienia lokalnej bazy potrzebne są Supabase CLI i Docker Desktop. Na tym komputerze CLI 3.4.0 znajduje się w ignorowanym przez Git katalogu `.tools/supabase/`; z katalogu projektu uruchom w PowerShell:
 
@@ -37,9 +37,9 @@ Na innym komputerze zainstaluj CLI według dokumentacji Supabase i uruchom `supa
 
 ## Konfiguracja Supabase
 
-`.env.example` zawiera wyłącznie nazwy zmiennych potrzebnych do przyszłego połączenia z Supabase. W lokalnym, odrębnym projekcie testowym właściciel ustawia `SUPABASE_URL` i `SUPABASE_PUBLISHABLE_KEY` w ignorowanym przez Git pliku `.env`. `SUPABASE_SERVICE_ROLE_KEY` jest przeznaczony wyłącznie dla zaufanego kodu serwerowego; nie umieszczaj go w HTML, kodzie przeglądarki ani publicznych zmiennych kompilacji. Wartości kluczy nie zapisuj w repozytorium. Brak wymaganej konfiguracji ma zatrzymać funkcję bez połączenia domyślnego.
+`.env.example` zawiera wyłącznie nazwy zmiennych. Dla odrębnego projektu lokalnego właściciel ustawia `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` i `SUPABASE_SERVICE_ROLE_KEY` w ignorowanym przez Git pliku `.env`. Lokalne wartości udostępnia `supabase status`; nie kopiuj ich do repozytorium ani dokumentacji. Klucz serwisowy jest używany tylko przez serwer do odszukania identyfikatora i adresu Auth przy logowaniu nickiem. Brak wymaganej konfiguracji zatrzymuje funkcję bez połączenia domyślnego.
 
-Obecny `prototyp/index.html` działa na fikcyjnych danych i nie odczytuje `.env`. Połączenie zostanie wdrożone wraz z aplikacją i regułami dostępu w kolejnych kartach. Sam klucz `anon` nie zastępuje polityk uprawnień w bazie.
+Lokalny Supabase może działać bez potwierdzania e-maila; wówczas testuj tylko adresy fikcyjne. Przed produkcją włącz potwierdzanie, skonfiguruj nadawcę i szablon linku `{{ .SiteURL }}/auth/confirm#token_hash={{ .TokenHash }}&type=email`, sprawdź doręczenie oraz limit prób logowania. `prototyp/index.html` pozostaje odrębną demonstracją na fikcyjnych danych. Sam klucz publiczny nie zastępuje polityk RLS w bazie.
 
 ## Ochrona danych
 

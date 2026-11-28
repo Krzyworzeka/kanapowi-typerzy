@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function HomePage() {
   return (
     <main className="shell">
@@ -9,10 +11,12 @@ export default function HomePage() {
         <p className="eyebrow">Jedna wspólna liga</p>
         <h1 id="page-title">Typuj mecze razem ze znajomymi</h1>
         <p>
-          Przygotowujemy konta, terminarz i tabelę punktów. Ten ekran potwierdza
-          działanie lokalnego fundamentu aplikacji; zapisywanie typów pojawi się
-          w kolejnych kartach.
+          Utwórz konto lub zaloguj się, aby przygotować się do wspólnego
+          typowania. Terminarz i tabela punktów pojawią się w kolejnych kartach.
         </p>
+        <Link className="primary-link" href="/konto">
+          Przejdź do konta
+        </Link>
       </section>
     </main>
   );

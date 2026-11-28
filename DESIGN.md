@@ -30,3 +30,11 @@ Interfejs prywatnej ligi sportowej: czytelny, rzeczowy i lekko dynamiczny. Ciemn
 - Karty: białe powierzchnie z subtelną obwódką.
 - Nawigacja: prosta, zakotwiczona w górnym pasku.
 - Komunikaty: krótkie, konkretne i życzliwe; bez żargonu.
+
+## E1 · Konto i logowanie
+
+- Rejestracja ma pola nick, e-mail i hasło; logowanie ma pola nick i hasło. E-mail przy rejestracji jest opisany jako wymagany przez usługę logowania, ale nie jest publiczny. Rola nie jest polem formularza.
+- Formularz mieści się w białej karcie na jasnym tle. Główna akcja używa limonkowego przycisku, a przełączanie między rejestracją i logowaniem jest prostym odnośnikiem. Na wąskim ekranie karta zajmuje dostępną szerokość bez przewijania poziomego.
+- Etykiety są widoczne nad polami, tekst wejściowy ma co najmniej 16 px, przyciski mają co najmniej 44 px wysokości, a fokus jest wyraźny. Błąd walidacji pojawia się przy odpowiednim polu i nie usuwa wpisanych wartości.
+- Błąd logowania i konflikt danych konta mają neutralne komunikaty, bez e-maila, nicku innego konta i szczegółów technicznych. Podczas zapisu przycisk pokazuje trwającą operację; sukces dopiero po potwierdzeniu przez serwer. Brak sieci pozwala ponowić bez ponownego wpisywania danych.
+- Po zalogowaniu własny nick i rola są widoczne w karcie konta. E-mail i hasło nie są tam wyświetlane. Wylogowanie jest osobną, czytelną akcją. Reset hasła pozostaje poza MVP.

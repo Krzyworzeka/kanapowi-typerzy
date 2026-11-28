@@ -1,6 +1,6 @@
 # F01 · Konta i role
 
-**Status:** do zrobienia · **Priorytet:** MVP-1 · **Złożoność:** wysoka → poziom Wysoki — logowanie, dane osobowe oraz autoryzacja administratora.
+**Status:** do odbioru · **Priorytet:** MVP-1 · **Złożoność:** wysoka → poziom Wysoki — logowanie, dane osobowe oraz autoryzacja administratora.
 **Zależy od:** F00 · **Źródło:** odpowiedź właściciela, DEC-3, A1–A2, N1–N2.
 
 ## Do przeczytania
