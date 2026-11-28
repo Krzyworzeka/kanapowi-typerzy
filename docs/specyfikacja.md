@@ -115,13 +115,13 @@ Konto reprezentuje administratora lub obstawiacza.
 
 Pozycja nie wymaga osobnego rekordu wejściowego: aplikacja wylicza sumę punktów obstawiacza z rozliczonych typów. Pokazuje publiczny nick, miejsce i sumę punktów. Punkty za dokładne trafienia i inne statystyki szczegółowe nie są w MVP rozstrzygnięciem remisu.
 
-**Powiązania i usuwanie:** Mistrzostwa mają wiele drużyn i meczów; mecz ma dwa odwołania do drużyn; konto może mieć wiele typów; typ wskazuje jedno konto i jeden mecz. Usunięcie konta i jego typów wymaga polityki Q1. Usuwanie drużyny lub mistrzostw po utworzeniu meczów jest niedostępne w MVP. Duplikaty nicków, e-maili i par drużyn w jednym meczu są odrzucane. Ta sama para drużyn może spotkać się ponownie w innym terminie.
+**Powiązania i usuwanie:** Mistrzostwa mają wiele drużyn i meczów; mecz ma dwa odwołania do drużyn; konto może mieć wiele typów; typ wskazuje jedno konto i jeden mecz. Usunięcie konta usuwa jego typy, a tabela ligi przelicza się bez tego konta (DEC-10). Usuwanie drużyny lub mistrzostw po utworzeniu meczów jest niedostępne w MVP. Duplikaty nicków, e-maili i par drużyn w jednym meczu są odrzucane. Ta sama para drużyn może spotkać się ponownie w innym terminie.
 
 ## 7. Ochrona danych i bezpieczeństwo
 
 **Poziom:** P1 — konta zawierają e-mail, pseudonim i dane logowania.
 
-**Dane osobowe:** nick służy do identyfikacji i prezentacji w rankingu; e-mail do rejestracji i logowania/identyfikacji konta, bez wiadomości w MVP; hasło do uwierzytelnienia i nie może być przechowywane jawnie. Nick widzą inni uczestnicy tabeli; e-mail widzi jego właściciel oraz usługa logowania; typy i punkty widzi właściciel oraz mechanizm rozliczania. Okres przechowywania i usuwanie konta pozostają Q1.
+**Dane osobowe:** nick służy do identyfikacji i prezentacji w rankingu; e-mail do rejestracji i logowania/identyfikacji konta, bez wiadomości w MVP; hasło do uwierzytelnienia i nie może być przechowywane jawnie. Nick widzą inni uczestnicy tabeli; e-mail widzi jego właściciel oraz usługa logowania; typy i punkty widzi właściciel oraz mechanizm rozliczania. Usunięcie konta obejmuje jego typy i usuwa je z tabeli (DEC-10); okres przechowywania i bezpieczną ścieżkę wykonania należy ustalić przed produkcją.
 
 **Niezmienniki:**
 - N1: Obstawiacz może odczytywać i zmieniać tylko własne typy; test dwóch kont sprawdza również bezpośrednie próby dostępu poza interfejsem.
@@ -169,6 +169,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - DEC-7: Remis punktowy oznacza wspólne miejsce. Źródło: właściciel.
 - DEC-8: Dobór technologii jest decyzją Fazy A. Źródło: właściciel.
 - DEC-9: Kontrola prototypu nie jest badaniem użyteczności; wyników kontroli nie uogólnia się na użytkowników. Źródło: właściciel.
+- DEC-10: Usunięcie konta usuwa powiązane typy, a tabela ligi przelicza się bez tego konta. Źródło: właściciel, 28.11.2026.
 
 **Założenia do akceptacji**
 - A1: Nick i hasło służą do logowania; e-mail jest wymagany przy rejestracji, ale w MVP nie służy do logowania ani odzyskiwania hasła.
@@ -184,7 +185,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - N1–N5 opisane w sekcji 7; akceptacja szkicu przez właściciela: 22.11.2026.
 
 **Pytania otwarte**
-- Q1: Jaka ma być polityka usuwania konta i związanych typów? Blokuje przyjęcie prawdziwych kont do produkcji; przed publikacją.
+- Q1: Rozstrzygnięte w DEC-10. Przed produkcją pozostaje ustalić okres przechowywania i bezpieczną ścieżkę wykonania usunięcia.
 - Q2: Czy przed zakończeniem meczu w MVP pokazywać wynik na żywo? Prototyp go pokazuje, ale administracyjne wprowadzanie wyników na żywo jest „Później”; do decyzji przed F04. Domyślnie nie pokazywać.
 - Q3: Jaki dokładny limit czasu/kosztu obejmuje „jak najszybciej”? Wpływa na plan i może wymagać przesunięcia funkcji; przed Fazą A.
 
@@ -197,7 +198,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 
 ## 13. Jak budować z tą specyfikacją
 
-**Zadania właściciela:** przed F00 ustalić politykę usuwania kont (Q1); przed Fazą A podać dostępny termin/budżet (Q3) i wskazać narzędzie agenta programującego oraz osoby przeglądające projekt. Przed testem z prawdziwymi osobami lub publikacją przygotować informację o danych, zweryfikować region i aktualne warunki usług, skonfigurować osobne środowisko produkcyjne oraz sprawdzić reguły dostępu i usuwanie kont. Nie przekazywać agentowi prawdziwych danych ani kluczy produkcyjnych.
+**Zadania właściciela:** polityka usuwania kont została ustalona (DEC-10). Przed Fazą A podać dostępny termin/budżet (Q3) i wskazać narzędzie agenta programującego oraz osoby przeglądające projekt. Przed testem z prawdziwymi osobami lub publikacją przygotować informację o danych, zweryfikować region i aktualne warunki usług, skonfigurować osobne środowisko produkcyjne oraz sprawdzić reguły dostępu i usuwanie kont. Nie przekazywać agentowi prawdziwych danych ani kluczy produkcyjnych.
 
 **Faza A — plan:** uruchom agenta na najwyższym poziomie rozumowania i poproś o plan techniczny całego MVP na podstawie `docs/specyfikacja.md`, kart `docs/funkcje/` i `DESIGN.md`. Plan zapisuje się w `docs/plan.md`; technologia pozostaje do wyboru tej fazy.
 

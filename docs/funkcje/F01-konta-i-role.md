@@ -34,4 +34,4 @@ Błąd rejestracji lub logowania pokazuje zwięzły komunikat bez e-maila, hasł
 
 ## Ochrona danych
 
-Poziom P1. E-mail i nick widzi właściciel; publicznie wyświetlany jest wyłącznie nick. Testy dostępu wykonuje się na kontach fikcyjnych A i B. Polityka usuwania konta jest Q1; przed produkcją musi istnieć bezpieczna ścieżka usunięcia.
+Poziom P1. E-mail i nick widzi właściciel; publicznie wyświetlany jest wyłącznie nick. Testy dostępu wykonuje się na kontach fikcyjnych A i B. Usunięcie konta usuwa jego typy i przelicza tabelę (DEC-10); przed produkcją musi istnieć bezpieczna ścieżka usunięcia.

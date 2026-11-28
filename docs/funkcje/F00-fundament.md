@@ -1,6 +1,6 @@
 # F00 · Fundament i zabezpieczenia
 
-**Status:** do zrobienia · **Priorytet:** MVP-1 · **Złożoność:** wysoka → poziom Wysoki — ustanawia środowiska, dostęp i granice bezpieczeństwa dla wszystkich danych kont.
+**Status:** zrobione i odebrane 28.11.2026 · **Priorytet:** MVP-1 · **Złożoność:** wysoka → poziom Wysoki — ustanawia środowiska, dostęp i granice bezpieczeństwa dla wszystkich danych kont.
 **Zależy od:** — · **Źródło:** specyfikacja §§7–8, A1–A7, N1–N5.
 
 ## Do przeczytania
