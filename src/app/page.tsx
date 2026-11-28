@@ -23,6 +23,9 @@ export default function HomePage() {
         <Link className="secondary-link" href="/typowanie">
           Twoje typy
         </Link>
+        <Link className="secondary-link" href="/wyniki">
+          Wyniki meczów
+        </Link>
       </section>
     </main>
   );

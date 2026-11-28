@@ -53,3 +53,10 @@ Interfejs prywatnej ligi sportowej: czytelny, rzeczowy i lekko dynamiczny. Ciemn
 - Przy otwartym meczu są dwa podpisane pola na gole gospodarzy i gości oraz osobny przycisk zapisu. Widać wyłącznie własny zapis; po rozpoczęciu meczu pola i zapis są zablokowane.
 - Nieprawidłowa liczba wskazuje odpowiednie pole. Błąd sieci i odrzucenie zapisu pozostawiają wartości, nie pokazują sukcesu i pozwalają ręcznie ponowić. Przycisk jest nieaktywny podczas żądania, aby podwójne kliknięcie nie tworzyło dwóch operacji.
 - Typografia, białe karty, granat, limonka i widoczny fokus pozostają zgodne z E1–E3. Na wąskim ekranie pola i akcja układają się pionowo, bez przewijania poziomego.
+
+## E5 i E7 · Wyniki i wpisanie wyniku
+
+- Wyniki są listą białych kart spotkań z datą w strefie `Europe/Warsaw` i czytelnym statusem: nadchodzący, w toku albo zakończony. Przy braku wyniku nie pokazuje się punktów końcowych ani wyniku na żywo.
+- Po rozliczeniu karta pokazuje końcowy wynik i wyłącznie punkty własnego typu. Brak własnego typu jest osobnym komunikatem; nie ujawnia typów innych osób.
+- Administrator po rozpoczęciu meczu widzi dwa podpisane pola goli i przycisk „Zapisz wynik” lub „Popraw wynik”. Poprzedni wynik pozostaje widoczny do potwierdzenia zapisu. Błąd przy polu lub formularzu zachowuje wpisane wartości i umożliwia ponowienie.
+- Przyciski i pola mają co najmniej 44 px wysokości, wyraźny fokus i tekst co najmniej 16 px. Na wąskim ekranie pola układają się pionowo, bez przewijania poziomego.

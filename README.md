@@ -15,7 +15,7 @@ Specyfikacja MVP aplikacji do typowania wyników piłkarskich w jednej wspólnej
 
 ## Budowa
 
-Plan techniczny znajduje się w `docs/plan.md`. F00–F03 odebrano lokalnie 28 listopada 2026 na fikcyjnych danych. Aplikacja Next.js obsługuje konta, terminarz oraz prywatne typowanie przed rozpoczęciem meczu. Migracje Supabase tworzą prywatny schemat, profile z RLS, atomowy przydział trzech ról administratora oraz tabele mistrzostw, drużyn, meczów i typów. Wyniki i tabela punktów powstaną w kolejnych kartach.
+Plan techniczny znajduje się w `docs/plan.md`. F00–F04 odebrano lokalnie 28 listopada 2026 na fikcyjnych danych. Aplikacja Next.js obsługuje konta, terminarz, prywatne typowanie oraz wyniki końcowe z punktacją. Migracje Supabase tworzą prywatny schemat, profile z RLS, atomowy przydział trzech ról administratora oraz tabele mistrzostw, drużyn, meczów i typów. Tabela ligi powstanie w F05.
 
 Lokalny interfejs uruchom bez konfiguracji produkcyjnej:
 
@@ -24,7 +24,7 @@ npm ci
 npm run dev
 ```
 
-Aplikacja działa na `http://localhost:3000`; konto jest pod `/konto`, terminarz pod `/terminarz`, a własne typy pod `/typowanie`. Administrator może utworzyć jedną edycję piłkarską, dodawać drużyny i mecze oraz poprawiać mecze przed rozpoczęciem. Zalogowany uczestnik zapisuje i zmienia wyłącznie własny typ przed rozpoczęciem meczu. Używaj wyłącznie fikcyjnych danych. Wyniki i punkty nie są jeszcze obsługiwane.
+Aplikacja działa na `http://localhost:3000`; konto jest pod `/konto`, terminarz pod `/terminarz`, własne typy pod `/typowanie`, a wyniki pod `/wyniki`. Administrator może utworzyć jedną edycję piłkarską, dodawać drużyny i mecze, poprawiać mecze przed rozpoczęciem oraz wpisywać lub korygować wynik końcowy po rozpoczęciu. Zalogowany uczestnik zapisuje i zmienia wyłącznie własny typ przed rozpoczęciem meczu, a po wpisaniu wyniku widzi własne punkty. Używaj wyłącznie fikcyjnych danych. Tabela ligi nie jest jeszcze obsługiwana.
 
 Do uruchomienia lokalnej bazy potrzebne są Supabase CLI i Docker Desktop. Na tym komputerze CLI 3.4.0 znajduje się w ignorowanym przez Git katalogu `.tools/supabase/`; z katalogu projektu uruchom w PowerShell:
 

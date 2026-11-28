@@ -1,6 +1,6 @@
 # F04 · Wyniki i punktacja
 
-**Status:** do zrobienia · **Priorytet:** MVP-1 · **Złożoność:** wysoka → poziom Wysoki — korekta zapisanych danych wpływa na naliczenie punktów wielu kont.
+**Status:** odebrano lokalnie 28.11.2026 · **Priorytet:** MVP-1 · **Złożoność:** wysoka → poziom Wysoki — korekta zapisanych danych wpływa na naliczenie punktów wielu kont.
 **Zależy od:** F02, F03 · **Źródło:** brief, odpowiedź właściciela, DEC-2, DEC-5–6, A5, N4.
 
 ## Do przeczytania

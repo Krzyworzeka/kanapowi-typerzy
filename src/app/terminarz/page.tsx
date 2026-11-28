@@ -136,6 +136,7 @@ export default function SchedulePage() {
         <a className="brand" href="/">Kanapowi Typerzy</a>
         <nav className="top-links" aria-label="Nawigacja">
           <a href="/typowanie">Twoje typy</a>
+          <a href="/wyniki">Wyniki</a>
           <a href="/konto">Konto</a>
         </nav>
       </header>

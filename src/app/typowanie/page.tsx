@@ -130,6 +130,7 @@ export default function PredictionsPage() {
         <a className="brand" href="/">Kanapowi Typerzy</a>
         <nav className="top-links" aria-label="Nawigacja">
           <a href="/terminarz">Terminarz</a>
+          <a href="/wyniki">Wyniki</a>
           <a href="/konto">Konto</a>
         </nav>
       </header>

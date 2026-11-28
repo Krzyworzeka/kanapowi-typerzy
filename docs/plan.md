@@ -75,6 +75,12 @@ Unikalna para konto–mecz dopuszcza jeden aktualny typ. RLS pozwala odczytać i
 
 ## F04 · Wyniki i punktacja
 
+Status: zaimplementowano i sprawdzono lokalnie 28.11.2026 na fikcyjnych kontach. Migracja dodaje wynik końcowy, ograniczenie nieujemnych liczb całkowitych, kontrolę czasu rozpoczęcia według zegara bazy i wyzwalacz przeliczający punkty wszystkich typów w transakcji zapisu. Widok z `security_invoker` oblicza status w bazie. API i RLS ograniczają zapis do administratora; ekran `/wyniki` pokazuje status, końcowy wynik i własne punkty, a administratorowi formularz zapisu i korekty.
+
+Sprawdzono F04-KA1–KA7: dokładny wynik 5, trafny zwycięzca 2, inny remis 3, błędne rozstrzygnięcie 0; korekta `2:1` → `1:2` przeliczyła wszystkie pięć fikcyjnych typów. Tekst, liczba ujemna i ułamek zostały odrzucone bez zmiany punktów; bezpośrednia próba zapisu przez obstawiacza i wynik przed rozpoczęciem zostały odrzucone. API pokazało statusy nadchodzący, w toku i zakończony, bez punktów przed wynikiem. W przeglądarce fikcyjny obstawiacz zobaczył zakończony mecz i końcowy wynik bez cudzych typów i bez formularza administratora; przyszły mecz pokazał status nadchodzący i brak punktów końcowych. Kompilacja z kontrolą typów przeszła w kopii bez `.env`.
+
+Ograniczenia: brak oddzielnej chwili zakończenia meczu; administrator odpowiada za wpisanie wyniku dopiero po faktycznym końcu, baza dopuszcza go od chwili rozpoczęcia. Wynik na żywo i karne są poza MVP. Przeglądarka została sprawdzona na koncie bez własnego typu w zakończonym meczu; wyświetlenie punktów własnego typu sprawdził test API. Migracja została zastosowana wyłącznie lokalnie.
+
 Tylko administrator zapisuje nieujemny, całkowity wynik końcowy po rozpoczęciu meczu. Punkty tworzą wykluczające się kategorie: dokładny wynik 5, inny remis 3, inny poprawny zwycięzca 2, pozostałe 0. Zapis lub korekta wyniku przelicza punkty wszystkich typów meczu w jednej transakcji; błąd pozostawia poprzedni wynik i punkty. Status wylicza się z czasu bazy i obecności wyniku: nadchodzący, w toku, zakończony. Przeglądający widzi wynik meczu i swoje punkty, bez cudzych typów. Wynik na żywo i karne są poza zakresem. Odbiór F04-KA1–KA7 obejmuje wszystkie przykłady punktacji, korektę wyniku, odrzucenie błędnej korekty i bezpośrednią próbę zapisu obstawiacza.
 
 ## F05 · Tabela ligi
