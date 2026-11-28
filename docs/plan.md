@@ -85,6 +85,12 @@ Tylko administrator zapisuje nieujemny, całkowity wynik końcowy po rozpoczęci
 
 ## F05 · Tabela ligi
 
+Status: zaimplementowano i sprawdzono lokalnie 28.11.2026 na fikcyjnych kontach. Ranking jest obliczany na żądanie w funkcji `app_private.league_table()` z uprawnieniem tylko do bezpiecznego wywołania; publiczna funkcja wywołująca jest dostępna wyłącznie zalogowanym. API `/api/table` sprawdza sesję i zwraca tylko `place`, `nick`, `total_points`. Widok `/tabela` oznacza własny wiersz, pokazuje pusty stan przed rozliczeniem i przy błędzie pozwala ponowić bez wyświetlania starej tabeli.
+
+Sprawdzono F05-KA1–KA5: dwie osoby z 10 punktami otrzymały miejsce 1, osoba z 7 punktami miejsce 3; po korekcie wyniku kolejność i sumy zmieniły się na 10, 7, 7 z miejscami 1, 2, 2. API i bezpośrednie RPC nie zwróciły e-maili ani typów, a odczyt cudzego profilu i typu przez Data API został odrzucony. Pustą tabelę oraz późniejszy ranking 10/7 i własny wiersz potwierdzono w przeglądarce. Kompilacja i kontrola typów przeszły w kopii bez `.env`; lokalny doradca bezpieczeństwa i `trail check` nie zgłosiły problemów.
+
+Ograniczenia: ranking jest dostępny wyłącznie zalogowanym; brak dodatkowego rozstrzygania remisów zgodnie z DEC-7. Migracja została zastosowana tylko lokalnie. Test nie obejmuje produkcyjnej poczty, danych ani wdrożenia. Przed publikacją nadal wymagane są rozstrzygnięcia z sekcji „Odbiór i publikacja”.
+
 Udostępnić wyłącznie nick, sumę punktów i miejsce. Agregacja w bazie sumuje tylko rozliczone typy bez ujawniania ich wierszy; dostęp do funkcji lub widoku ograniczyć do uczestników. Funkcje uprzywilejowane trzymać w niewystawionym schemacie, z minimalnym prawem `EXECUTE`; serwer sprawdza sesję przed zwróceniem odpowiedzi. Miejsca wyznacza `rank()` po sumie punktów, co daje 1, 1, 3 przy remisie. Nie przechowywać kopii tabeli wymagającej ręcznej synchronizacji. Pusty stan pokazuje brak rozliczonych meczów; błąd ładowania pozwala ponowić i nie udaje aktualnych danych. Odbiór F05-KA1–KA5 obejmuje remis, aktualizację po korekcie i brak e-maili oraz cudzych typów w odpowiedzi.
 
 ## Interfejs i dostępność

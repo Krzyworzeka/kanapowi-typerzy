@@ -131,6 +131,7 @@ export default function PredictionsPage() {
         <nav className="top-links" aria-label="Nawigacja">
           <a href="/terminarz">Terminarz</a>
           <a href="/wyniki">Wyniki</a>
+          <a href="/tabela">Tabela</a>
           <a href="/konto">Konto</a>
         </nav>
       </header>

@@ -60,3 +60,9 @@ Interfejs prywatnej ligi sportowej: czytelny, rzeczowy i lekko dynamiczny. Ciemn
 - Po rozliczeniu karta pokazuje końcowy wynik i wyłącznie punkty własnego typu. Brak własnego typu jest osobnym komunikatem; nie ujawnia typów innych osób.
 - Administrator po rozpoczęciu meczu widzi dwa podpisane pola goli i przycisk „Zapisz wynik” lub „Popraw wynik”. Poprzedni wynik pozostaje widoczny do potwierdzenia zapisu. Błąd przy polu lub formularzu zachowuje wpisane wartości i umożliwia ponowienie.
 - Przyciski i pola mają co najmniej 44 px wysokości, wyraźny fokus i tekst co najmniej 16 px. Na wąskim ekranie pola układają się pionowo, bez przewijania poziomego.
+
+## E6 · Tabela ligi
+
+- Biała karta pokazuje tabelę z trzema kolumnami: miejsce, nick, suma punktów. Wiersze są uporządkowane malejąco według punktów; osoby z równą sumą mają wspólne miejsce. Własny wiersz ma subtelny limonkowy znacznik bez zmiany punktacji.
+- Przed pierwszym rozliczeniem widok wyjaśnia, że tabela jest pusta. Błąd ładowania pokazuje przycisk „Ponów”; nie przedstawia poprzednich danych jako aktualnych.
+- Na wąskim ekranie tabela pozostaje czytelna, z zawijaniem długich nicków i bez przewijania całej strony w poziomie. Nagłówki kolumn są jawne, a tekst ma co najmniej 16 px.

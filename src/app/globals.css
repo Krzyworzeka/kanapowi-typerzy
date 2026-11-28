@@ -317,9 +317,60 @@ h2 {
   font-weight: 700;
 }
 
+.table-panel {
+  max-width: 900px;
+}
+
+.league-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.league-table caption {
+  text-align: left;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.league-table th,
+.league-table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #dbe4dc;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.league-table th:first-child,
+.league-table td:first-child {
+  width: 20%;
+}
+
+.league-table th:last-child,
+.league-table td:last-child {
+  width: 20%;
+  text-align: right;
+}
+
+.own-row {
+  background: #effbdc;
+}
+
+.own-marker {
+  display: inline-block;
+  margin-left: 8px;
+  border-radius: 999px;
+  background: #b8f36b;
+  padding: 2px 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
 @media (max-width: 600px) {
   .top-links {
     gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .day-picker {

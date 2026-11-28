@@ -5,14 +5,14 @@ export default function HomePage() {
     <main className="shell">
       <header className="topbar">
         <span className="brand">Kanapowi Typerzy</span>
-        <span className="badge">MVP w budowie</span>
+        <span className="badge">MVP</span>
       </header>
       <section className="panel" aria-labelledby="page-title">
         <p className="eyebrow">Jedna wspólna liga</p>
         <h1 id="page-title">Typuj mecze razem ze znajomymi</h1>
         <p>
-          Utwórz konto lub zaloguj się, aby przygotować się do wspólnego
-          typowania. Możesz już zapisywać typy; tabela punktów pojawi się po rozliczeniu meczów.
+          Utwórz konto lub zaloguj się do wspólnego typowania. Zapisuj typy przed
+          rozpoczęciem meczów, sprawdzaj wyniki i swoją pozycję w tabeli.
         </p>
         <Link className="primary-link" href="/konto">
           Przejdź do konta
@@ -25,6 +25,9 @@ export default function HomePage() {
         </Link>
         <Link className="secondary-link" href="/wyniki">
           Wyniki meczów
+        </Link>
+        <Link className="secondary-link" href="/tabela">
+          Tabela ligi
         </Link>
       </section>
     </main>

@@ -128,6 +128,7 @@ export default function AccountPage() {
             <a className="secondary-link" href="/terminarz">Zobacz terminarz</a>
             <a className="secondary-link" href="/typowanie">Twoje typy</a>
             <a className="secondary-link" href="/wyniki">Wyniki meczów</a>
+            <a className="secondary-link" href="/tabela">Tabela ligi</a>
             <button className="secondary-button" disabled={busy} onClick={() => void logout()}>
               {busy ? "Wylogowuję…" : "Wyloguj"}
             </button>

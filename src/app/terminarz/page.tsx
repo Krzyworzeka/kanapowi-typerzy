@@ -137,6 +137,7 @@ export default function SchedulePage() {
         <nav className="top-links" aria-label="Nawigacja">
           <a href="/typowanie">Twoje typy</a>
           <a href="/wyniki">Wyniki</a>
+          <a href="/tabela">Tabela</a>
           <a href="/konto">Konto</a>
         </nav>
       </header>

@@ -1,6 +1,6 @@
 # F05 · Tabela ligi
 
-**Status:** do zrobienia · **Priorytet:** MVP-1 · **Złożoność:** średnia → poziom Średni — zestawia publiczne nicki i sumy wynikające z wielu rozliczeń.
+**Status:** odebrano lokalnie 28.11.2026 · **Priorytet:** MVP-1 · **Złożoność:** średnia → poziom Średni — zestawia publiczne nicki i sumy wynikające z wielu rozliczeń.
 **Zależy od:** F04 · **Źródło:** odpowiedź właściciela, DEC-7, A7–A8, W3.
 
 ## Do przeczytania

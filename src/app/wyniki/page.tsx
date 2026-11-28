@@ -112,7 +112,7 @@ export default function ResultsPage() {
       <header className="topbar">
         <a className="brand" href="/">Kanapowi Typerzy</a>
         <nav className="top-links" aria-label="Nawigacja">
-          <a href="/terminarz">Terminarz</a><a href="/typowanie">Twoje typy</a><a href="/konto">Konto</a>
+          <a href="/terminarz">Terminarz</a><a href="/typowanie">Twoje typy</a><a href="/tabela">Tabela</a><a href="/konto">Konto</a>
         </nav>
       </header>
       <section className="panel predictions-panel" aria-labelledby="results-title">
