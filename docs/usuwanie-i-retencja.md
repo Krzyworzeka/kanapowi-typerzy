@@ -1,6 +1,6 @@
 # Usuwanie kont i retencja danych
 
-**Status:** procedura robocza po lokalnej próbie na fikcyjnych danych, 29.11.2026. Nie uruchamiać jej na prawdziwych kontach, dopóki właściciel nie zamknie warunków poniżej i nie sprawdzi jej w osobnym środowisku przedprodukcyjnym.
+**Status:** procedura robocza po lokalnej i hostowanej próbie w osobnym projekcie przedprodukcyjnym na fikcyjnych danych, 29.11.2026. Nie uruchamiać jej na prawdziwych kontach, dopóki właściciel nie zamknie warunków operacyjnych poniżej.
 
 ## Zasady i warunki uruchomienia
 
@@ -32,3 +32,13 @@ Data końca jest już zapisywana przy tworzeniu edycji w `public.championships.e
 ## Wynik lokalnej próby
 
 W drugim, odizolowanym lokalnym stosie Supabase utworzono pięć fikcyjnych kont oraz dwa rozliczone typy. Przed usunięciem ranking zawierał 5 i 2 punkty. Usunięcie jednego konta przez Auth Admin API usunęło jego profil i typ; ranking zawierał potem jedno konto z 2 punktami, a logowanie usuniętego konta zostało odrzucone. W wycofanej transakcji usunięcie typu, meczu, dwóch drużyn i edycji w podanej kolejności pozostawiło zero tych rekordów. Próba nie sprawdziła automatycznego wyznaczania terminu retencji, kryterium nieaktywności, kopii ani hostowanego środowiska.
+
+## Wynik próby przedprodukcyjnej · 29.11.2026
+
+W tej samej organizacji utworzono **nowy**, odrębny projekt Supabase `KanapowiEksperci-Preprod-Fikcyjne` w regionie `eu-central-1`, po potwierdzeniu przez dostawcę kosztu nowego projektu na poziomie 0 USD miesięcznie. Istniejącego projektu nie używano. W nowym projekcie zastosowano siedem migracji F00–F05. Tabele aplikacji mają włączone RLS; role `anon` i `authenticated` nie mają uprawnień do odczytu ani zmiany `app_private.admin_allocation`.
+
+W transakcjach wycofanych po próbach utworzono fikcyjną edycję, drużyny i mecze. Sprawdzenie warunku retencji dawało odmowę przy meczu bez wyniku, dopuszczenie po upływie miesiąca od `ends_on` po wpisaniu wyniku wszystkich meczów oraz ponowną odmowę po dodaniu kolejnego nierozliczonego spotkania. Osobno sprawdzono usunięcie rozliczonego meczu, obu drużyn i edycji we właściwej kolejności. To były ręczne próby w bazie; aplikacja nie ma automatycznego zadania retencji ani dowodu, że od ostatniej kontroli nie dodano spotkań.
+
+Próba utworzenia konta przez przycisk „Create new user” panelu Auth zakończyła się błędem i nie pozostawiła konta: migracja F01 wymaga `nick` w `raw_user_meta_data` już przy wstawieniu `auth.users`, a formularz panelu podaje tylko e-mail i hasło. Publiczne Auth API odrzuciło domenę `.test`; próba z fikcyjnym adresem w `example.com` napotkała limit wysyłki e-maili. Za zgodą właściciela wyłączono potwierdzanie e-maila **tylko w projekcie testowym**, utworzono konto przez Auth API z metadanymi `nick`, a następnie przywrócono potwierdzanie. Licznik przydziału ról ustawiono tymczasowo tak, aby jedyne konto próbne było obstawiaczem. Fikcyjny rozliczony typ miał 5 punktów i był widoczny w rankingu. Po usunięciu konta przez panel Auth potwierdzono zero kont Auth, profili, typów i wierszy rankingu. Pozostałe dane fikcyjnej ligi usunięto w kolejności: mecz, drużyny, edycja; licznik próbny przywrócono do zera. Końcowa kontrola wykazała zero kont, profili, typów, meczów, drużyn i edycji. Potwierdzanie e-maila jest ponownie włączone.
+
+**Pozostałe ograniczenia:** nie sprawdzono ponownego logowania usuniętego konta w hostowanym projekcie, bo jednorazowego hasła próby nie zachowano. Nie sprawdzono 90 dni bez logowania, retencji kopii i logów, pełnego odtworzenia ani produkcyjnej poczty Auth. Warunek braku nowych spotkań wymaga operacyjnej kontroli przed usunięciem prawdziwych danych. Zastosowanie migracji przez konektor nadało im w zdalnej historii nowe wersje `20261129…`, choć nazwy zachowują oryginalne znaczniki `20261128…`. Przed użyciem CLI `db push` w tym projekcie trzeba uzgodnić historię migracji, aby nie zastosować ich ponownie.
