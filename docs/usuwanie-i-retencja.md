@@ -7,10 +7,10 @@
 - DEC-10: usunięcie konta usuwa jego typy i przelicza tabelę.
 - DEC-13: dane ligi i konta przechowuje się przez miesiąc po zakończeniu ligi, jeśli nie dochodzą nowe spotkania.
 - DEC-14: użytkownik może usunąć własne konto; administrator może usunąć nieaktywne konto. Ekrany tych operacji są poza MVP, więc przed dopuszczeniem prawdziwych kont potrzebna jest obsługiwana przez właściciela, bezpieczna ścieżka zgłoszenia i wykonania usunięcia.
-- DEC-15: koniec ligi dla retencji wymaga upływu daty końca edycji oraz wpisania wyników wszystkich meczów. Właściciel dokumentuje datę spełnienia obu warunków; od niej liczy miesiąc. Dodanie kolejnego spotkania wstrzymuje usunięcie do ponownego spełnienia warunków.
+- DEC-15: administrator zapisuje datę końca ligi w polu `ends_on` podczas definiowania edycji. Od tej daty liczy miesiąc retencji. Usunięcie wymaga dodatkowo rozliczenia wszystkich meczów i potwierdzenia, że nie dodano kolejnych spotkań; nowy mecz wstrzymuje operację, dopóki te warunki nie są ponownie spełnione.
 - DEC-16: konto jest nieaktywne po 90 dniach bez udanego logowania. Dla konta, które nigdy się nie zalogowało, okres liczy się od jego utworzenia. Ta definicja uprawnia administratora do rozpatrzenia usunięcia, ale nie uruchamia automatycznego kasowania.
 
-Przed dopuszczeniem prawdziwych kont właściciel musi określić, gdzie zapisuje potwierdzoną datę końca ligi, jak sprawdza ostatnie udane logowanie i jak długo przechowuje kopie zawierające usunięte dane. Obecny model meczu nie zapisuje chwili wpisania wyniku, więc daty spełnienia obu warunków nie da się później odtworzyć wyłącznie z jego wiersza. Bez wiarygodnego zapisu daty nie wyznaczać terminu czyszczenia.
+Data końca jest już zapisywana przy tworzeniu edycji w `public.championships.ends_on`; nie potrzeba osobnego pola ani ekranu. Przed dopuszczeniem prawdziwych kont właściciel musi jeszcze określić, jak operator sprawdza brak nowych spotkań, ostatnie udane logowanie oraz okres przechowywania kopii zawierających usunięte dane. Sama data `ends_on` nie uprawnia do usunięcia, jeśli mecze nadal czekają na wyniki.
 
 ## Usunięcie pojedynczego konta
 
@@ -24,7 +24,7 @@ Przed dopuszczeniem prawdziwych kont właściciel musi określić, gdzie zapisuj
 
 ## Usunięcie danych po zakończeniu ligi
 
-1. Właściciel potwierdza, że minęła data końca edycji, każdy mecz ma wynik końcowy, od udokumentowanej daty spełnienia obu warunków minął miesiąc i nie dodano nowych spotkań. Przed operacją wykonuje kopię zgodnie z `docs/kopie-i-odtwarzanie.md` oraz sprawdza, czy jej przechowywanie odpowiada ustalonej retencji.
+1. Właściciel odczytuje datę `ends_on` zapisaną przy definiowaniu edycji i potwierdza, że minął od niej miesiąc, każdy mecz ma wynik końcowy i nie dodano kolejnych spotkań. Przed operacją wykonuje kopię zgodnie z `docs/kopie-i-odtwarzanie.md` oraz sprawdza, czy jej przechowywanie odpowiada ustalonej retencji.
 2. Po udanej próbie w odrębnym środowisku przedprodukcyjnym właściciel zatwierdza środowisko i listę identyfikatorów do usunięcia. Operator sprawdza liczbę kont, typów, meczów, drużyn i edycji w tym środowisku, a następnie usuwa konta Auth przez uprawnioną ścieżkę administracyjną; nie opiera wyboru na samych nickach. Usunięć Auth nie da się wycofać w tej samej transakcji co danych ligi: po błędzie zatrzymać operację, porównać stan i wyjaśnić rozbieżność przed ponowieniem.
 3. Po potwierdzeniu usunięcia kont operator ponownie liczy pozostałe rekordy i usuwa je w jednej transakcji, w kolejności: typy, mecze, drużyny, edycja. Klucze obce `RESTRICT` blokują odwrotną kolejność. Przed zatwierdzeniem porównuje liczbę usuniętych wierszy z aktualnym podglądem; niezgodność oznacza wycofanie transakcji i wyjaśnienie przyczyny.
 4. Po operacji sprawdza brak kont, profili, typów i danych ligi w zakresie usuwanej edycji oraz pusty ranking. Rejestruje datę, środowisko, zakres i wynik bez danych osobowych. Procedurę najpierw przeprowadza na fikcyjnych danych w osobnym projekcie przedprodukcyjnym; próba lokalna poniżej nie zastępuje tego sprawdzenia.
