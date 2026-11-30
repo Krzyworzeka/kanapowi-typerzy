@@ -41,9 +41,16 @@ Sam `schema.sql` **nie zawierał** wyzwalacza `on_auth_user_created` na zarządz
 
 Na Windows zainstalowano bezpłatne `age` 1.3.2 z pakietu `FiloSottile.age`. 29.11.2026 sprawdzono lokalnie szyfrowanie kluczem publicznym i odczyt kluczem prywatnym na pliku zawierającym wyłącznie fikcyjne zdanie. Sumy SHA-256 oryginału i odtworzonego pliku były równe; plik, szyfrogram i próbny klucz usunięto. Próba potwierdza działanie narzędzia na tym komputerze, nie wybiera jeszcze miejsca przechowywania prawdziwych kopii ani klucza właściciela.
 
-Właściciel sam tworzy parę kluczy poleceniem `age-keygen -o <ścieżka-klucza-prywatnego-poza-repozytorium>`, zachowuje wypisany klucz publiczny `age1…` i przechowuje klucz prywatny w bezpiecznym miejscu dostępnym także po awarii komputera. Klucza prywatnego nie przekazuje agentowi i nie zapisuje w repozytorium, `.env`, logach ani razem z kopią. Do zaszyfrowania pliku SQL poza repozytorium używa `age -r <klucz-publiczny> -o <kopia.sql.age> <kopia.sql>`. Do kontrolnego odtworzenia w osobnym, zabezpieczonym miejscu używa `age -d -i <ścieżka-klucza-prywatnego> -o <odtworzona.sql> <kopia.sql.age>`, sprawdza zgodność pliku i działanie Auth oraz aplikacji w odrębnym projekcie testowym. [Składnia poleceń age](https://github.com/FiloSottile/age#usage).
+Właściciel sam tworzy parę kluczy poleceniem `age-keygen -o <ścieżka-klucza-prywatnego-poza-repozytorium>`, zachowuje wypisany klucz publiczny `age1…` i przechowuje klucz prywatny w bezpiecznym miejscu dostępnym także po awarii komputera. Na tym komputerze alias `age-keygen` może być niedostępny w PowerShell uruchomionym z aplikacji mimo instalacji przez WinGet; sprawdzona ścieżka bezpośrednia to:
 
-Skrypt `scripts/backup-supabase-data.ps1` łączy eksport danych CLI z szyfrowaniem `age`. Z katalogu repozytorium właściciel podaje **jawny identyfikator** wybranego projektu, własny klucz publiczny i ścieżkę pliku `.age` poza repozytorium. Na tym komputerze CLI znajduje się w `.tools/supabase/`; po instalacji `age` trzeba otworzyć nową powłokę, aby nazwa polecenia była dostępna w `PATH`.
+```powershell
+$ageBin = Join-Path $env:USERPROFILE 'AppData\Local\Microsoft\WinGet\Packages\FiloSottile.age_Microsoft.Winget.Source_8wekyb3d8bbwe\age'
+& (Join-Path $ageBin 'age-keygen.exe') -o (Join-Path $folder 'identity.txt')
+```
+
+`$folder` oznacza folder poza repozytorium wybrany wcześniej przez właściciela. Klucza prywatnego nie przekazuje agentowi i nie zapisuje w repozytorium, `.env`, logach ani razem z kopią. Do zaszyfrowania pliku SQL poza repozytorium używa `age -r <klucz-publiczny> -o <kopia.sql.age> <kopia.sql>`. Do kontrolnego odtworzenia w osobnym, zabezpieczonym miejscu używa `age -d -i <ścieżka-klucza-prywatnego> -o <odtworzona.sql> <kopia.sql.age>`, sprawdza zgodność pliku i działanie Auth oraz aplikacji w odrębnym projekcie testowym. [Składnia poleceń age](https://github.com/FiloSottile/age#usage).
+
+Skrypt `scripts/backup-supabase-data.ps1` łączy eksport danych CLI z szyfrowaniem `age`. Z katalogu repozytorium właściciel podaje **jawny identyfikator** wybranego projektu, własny klucz publiczny i ścieżkę pliku `.age` poza repozytorium. Na tym komputerze CLI znajduje się w `.tools/supabase/`. Gdy alias `age` nie działa, trzeba podać skryptowi `-AgeExe (Join-Path $ageBin 'age.exe')`.
 
 ```powershell
 .\scripts\backup-supabase-data.ps1 -ProjectRef '<identyfikator-projektu>' -Recipient '<klucz-publiczny-age1...>' -OutputFile '<ścieżka-poza-repozytorium>\kopia.sql.age' -SupabaseExe '.\.tools\supabase\supabase.exe'
