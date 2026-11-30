@@ -6,6 +6,16 @@
 
 **Wynik:** lokalny odbiór techniczny przeszedł. Właściciel projektu nie zatwierdził jeszcze publikacji ani użycia prawdziwych danych.
 
+## Przegląd końcowy Fazy C · 30.11.2026
+
+**Wniosek techniczny:** kryteria F00-KA1–KA4, F01-KA1–KA6, F02-KA1–KA6, F03-KA1–KA6, F04-KA1–KA7, F05-KA1–KA5 i niezmienniki N1–N5 mają pozytywne dowody z prób lokalnych opisanych niżej. Od tamtej weryfikacji zmieniono tylko widoki F03/F04 i dokumentację; kod serwera, polityki RLS oraz migracje pozostały bez zmian. Poprawione widoki przeszły kompilację i kontrolę TypeScript w kopii bez `.env`, a drugi obstawiacz pozytywnie ocenił ich układ. To uzasadnia odbiór **techniczny MVP na fikcyjnych danych**, z ograniczeniami podanymi niżej.
+
+Na aktualnym chronionym Preview ponownie zalogowano fikcyjne konto i odczytano zakończony mecz, jego własny typ z punktami oraz własny wiersz tabeli. Odpowiedź tabeli zawierała tylko `nick`, `place` i `total_points`. Żądania typów i tabeli bez sesji aplikacji zwróciły 401. Po próbie usunięto tymczasowy plik żądania i dane sesji; nie używano prawdziwych kont ani produkcyjnego projektu.
+
+**Granica odbioru:** nie zebrano szczegółowego przebiegu ponownej próby drugiego obstawiacza z blokadą rozpoczętego meczu i odczytem rozliczonego spotkania. Testy lokalne sprawdziły te warunki, lecz nie zastępują szerszej obserwacji uczestników. Warunki środowiska docelowego, poczty Auth, usuwania danych i codziennych kopii właściwego projektu pozostają otwarte. Odbiór techniczny nie jest zgodą na dopuszczenie prawdziwych kont ani na zastąpienie neutralnej strony Production aplikacją.
+
+**Decyzja właściciela o odbiorze technicznym:** oczekuje na potwierdzenie po przeglądzie tego dokumentu i otwartych warunków poniżej.
+
 ## Stan przed przeglądem właściciela · 30.11.2026
 
 Po lokalnym odbiorze sprawdzono w osobnych projektach testowych Supabase usunięcie fikcyjnego konta i warunki retencji ligi. Pełny zrzut danych `auth`, `public` i `app_private` odtworzono w projekcie z wcześniej zastosowanymi migracjami; działały logowanie i ranking. Osobna zaszyfrowana kopia pobrana z Google Drive została odszyfrowana przez właściciela i odtworzona w pustym lokalnym stosie: sprawdzono konta, role, prywatność typów i dane ligi. Codzienne zadanie Windows dla **projektu testowego** wykonało pierwszą kopię, a szyfrogram był widoczny w Drive. Dowody i granice prób opisują `docs/usuwanie-i-retencja.md` oraz `docs/kopie-i-odtwarzanie.md`.
