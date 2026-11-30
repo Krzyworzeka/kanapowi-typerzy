@@ -16,6 +16,8 @@ Kontrola interfejsu wykonana przez agenta 30.11.2026 na lokalnej fikcyjnej lidze
 
 W krótkiej próbie z właścicielem sformułowanie zadania „rozpoznaj zablokowany mecz” okazało się niejasne. Po wyjaśnieniu, że chodzi o możliwość wpisania lub zmiany typu po rozpoczęciu spotkania, właściciel odpowiedział „jest ok”. Nie zebrano osobnych obserwacji dotyczących samodzielnego znalezienia terminarza, lidera i własnego miejsca. Nie przypisujemy tej odpowiedzi docelowym uczestnikom ani nie zamykamy testu użyteczności.
 
+W drugiej próbie 30.11.2026 właściciel potwierdził, że sam będzie grać w lidze, i przeszedł zadania na fikcyjnym koncie. Według jego relacji znalazł terminarz, zapisał typ dla nierozpoczętego meczu i zobaczył go po odświeżeniu, stwierdził blokadę zmiany rozpoczętego meczu oraz poprawnie wskazał lidera i własne drugie miejsce. Przed czyszczeniem lokalna baza zawierała jeden nowy typ `2:1` dla przyszłego meczu ponad trzy typy przygotowane w próbie. Po próbie zatrzymano podgląd, zresetowano lokalną bazę i potwierdzono zero kont, meczów oraz typów przy siedmiu zachowanych migracjach. Nie obserwowano czasu ani miejsc zawahania; uczestnik zna projekt, więc przed zamknięciem ryzyka użyteczności potrzebna jest próba z osobą nieznającą interfejsu.
+
 ### Warunki pozostające przed publikacją
 
 - [ ] Właściciel przegląda kryteria F00–F05, N1–N5, ograniczenia poniżej i podejmuje decyzję o odbiorze MVP.
