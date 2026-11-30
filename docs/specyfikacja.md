@@ -178,6 +178,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - DEC-15: Datę końca ligi zapisuje się w polu `ends_on` podczas definiowania edycji. Miesiąc retencji liczy się od tej daty; usunięcie danych następuje dopiero po jej upływie, wpisaniu wyników wszystkich meczów i potwierdzeniu, że nie dodano kolejnych spotkań. Źródło: właściciel, 29.11.2026.
 - DEC-16: Konto jest nieaktywne po 90 dniach bez logowania. Źródło: właściciel, 29.11.2026.
 - DEC-17: Zaszyfrowane kopie danych ligi przechowuje się przez miesiąc od daty `ends_on`, tak jak dane źródłowe. Po upływie tego okresu i spełnieniu warunków z DEC-15 usuwa się kopie obejmujące tę ligę. Źródło: właściciel, 30.11.2026.
+- DEC-18: Kopię danych wykonuje się codziennie. Źródło: właściciel, 30.11.2026.
 
 **Założenia do akceptacji**
 - A1: Nick i hasło służą do logowania; e-mail jest wymagany przy rejestracji, ale w MVP nie służy do logowania ani odzyskiwania hasła.
