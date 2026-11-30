@@ -46,4 +46,4 @@ Lokalny Supabase może działać bez potwierdzania e-maila; wówczas testuj tylk
 
 Używaj wyłącznie danych fikcyjnych. Nie umieszczaj haseł, kluczy, prawdziwych e-maili ani danych produkcyjnych w repozytorium.
 
-Opis kopii i odtwarzania danych testowych: `docs/kopie-i-odtwarzanie.md`. Skrypt `scripts/backup-supabase-data.ps1` tworzy zaszyfrowany plik `.age` poza repozytorium z projektu wskazanego jawnym identyfikatorem; wymaga klucza publicznego przygotowanego przez właściciela.
+Opis kopii i odtwarzania danych testowych: `docs/kopie-i-odtwarzanie.md`. Skrypt `scripts/backup-supabase-data.ps1` tworzy zaszyfrowany plik `.age` poza repozytorium z projektu wskazanego jawnym identyfikatorem; wymaga klucza publicznego przygotowanego przez właściciela. Właściciel wybrał Google Drive jako miejsce zaszyfrowanych kopii i miesiąc retencji po zakończeniu ligi (DEC-17). Przesłanie kopii wyłącznie testowej potwierdzono; pobranie i porównanie sumy oraz odtworzenie z Dysku pozostają do sprawdzenia.

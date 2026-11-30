@@ -122,7 +122,7 @@ Pozycja nie wymaga osobnego rekordu wejściowego: aplikacja wylicza sumę punkt�
 
 **Poziom:** P1 — konta zawierają e-mail, pseudonim i dane logowania.
 
-**Dane osobowe:** nick służy do identyfikacji i prezentacji w rankingu; e-mail do rejestracji i logowania/identyfikacji konta, bez wiadomości w MVP; hasło do uwierzytelnienia i nie może być przechowywane jawnie. Nick widzą inni uczestnicy tabeli; e-mail widzi jego właściciel oraz usługa logowania; typy i punkty widzi właściciel oraz mechanizm rozliczania. Miesiąc retencji danych ligi i kont liczy się od daty końca zapisanej przy definiowaniu edycji; usunięcie wymaga też wpisania wyników wszystkich meczów i braku nowych spotkań (DEC-13, DEC-15). Usunięcie konta obejmuje jego typy i usuwa je z tabeli (DEC-10). Konto jest nieaktywne po 90 dniach bez logowania (DEC-16). Przed przyjęciem prawdziwych kont trzeba przygotować bezpieczny proces obsługi żądania usunięcia i wykonania retencji; samodzielny ekran usuwania nie należy do MVP (DEC-14).
+**Dane osobowe:** nick służy do identyfikacji i prezentacji w rankingu; e-mail do rejestracji i logowania/identyfikacji konta, bez wiadomości w MVP; hasło do uwierzytelnienia i nie może być przechowywane jawnie. Nick widzą inni uczestnicy tabeli; e-mail widzi jego właściciel oraz usługa logowania; typy i punkty widzi właściciel oraz mechanizm rozliczania. Miesiąc retencji danych ligi, kont i zaszyfrowanych kopii liczy się od daty końca zapisanej przy definiowaniu edycji; usunięcie wymaga też wpisania wyników wszystkich meczów i braku nowych spotkań (DEC-13, DEC-15, DEC-17). Usunięcie konta obejmuje jego typy i usuwa je z tabeli (DEC-10). Konto jest nieaktywne po 90 dniach bez logowania (DEC-16). Przed przyjęciem prawdziwych kont trzeba przygotować bezpieczny proces obsługi żądania usunięcia i wykonania retencji; samodzielny ekran usuwania nie należy do MVP (DEC-14).
 
 **Niezmienniki:**
 - N1: Obstawiacz może odczytywać i zmieniać tylko własne typy; test dwóch kont sprawdza również bezpośrednie próby dostępu poza interfejsem.
@@ -177,6 +177,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - DEC-14: Użytkownik może usunąć własne konto, a administrator może usunąć konto nieaktywne. Funkcje samoobsługowego i administracyjnego usuwania nie są wymagane w MVP; przed przyjęciem prawdziwych kont musi istnieć bezpieczny proces wykonania usunięcia. Źródło: właściciel, 28.11.2026.
 - DEC-15: Datę końca ligi zapisuje się w polu `ends_on` podczas definiowania edycji. Miesiąc retencji liczy się od tej daty; usunięcie danych następuje dopiero po jej upływie, wpisaniu wyników wszystkich meczów i potwierdzeniu, że nie dodano kolejnych spotkań. Źródło: właściciel, 29.11.2026.
 - DEC-16: Konto jest nieaktywne po 90 dniach bez logowania. Źródło: właściciel, 29.11.2026.
+- DEC-17: Zaszyfrowane kopie danych ligi przechowuje się przez miesiąc od daty `ends_on`, tak jak dane źródłowe. Po upływie tego okresu i spełnieniu warunków z DEC-15 usuwa się kopie obejmujące tę ligę. Źródło: właściciel, 30.11.2026.
 
 **Założenia do akceptacji**
 - A1: Nick i hasło służą do logowania; e-mail jest wymagany przy rejestracji, ale w MVP nie służy do logowania ani odzyskiwania hasła.
@@ -192,7 +193,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - N1–N5 opisane w sekcji 7; akceptacja szkicu przez właściciela: 22.11.2026.
 
 **Pytania otwarte**
-- Q1: Rozstrzygnięte w DEC-10, DEC-13–DEC-16. Przed przyjęciem prawdziwych kont pozostaje przygotować i sprawdzić bezpieczną ścieżkę wykonania usunięcia i retencji oraz kontrolę daty `ends_on`, wyników i nowych spotkań.
+- Q1: Rozstrzygnięte w DEC-10, DEC-13–DEC-17. Przed przyjęciem prawdziwych kont pozostaje przygotować i sprawdzić bezpieczną ścieżkę wykonania usunięcia i retencji oraz kontrolę daty `ends_on`, wyników i nowych spotkań.
 - Q2: Rozstrzygnięte w DEC-12: MVP nie pokazuje wyniku na żywo. Funkcja widoczna w prototypie pozostaje poza zakresem MVP.
 - Q3: Rozstrzygnięte: termin 29.11.2026, budżet usług 0 zł miesięcznie (DEC-11). Bezpłatny wariant wymaga sprawdzenia warunków dostawców przed publikacją.
 
