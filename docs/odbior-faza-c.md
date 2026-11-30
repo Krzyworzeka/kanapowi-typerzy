@@ -6,6 +6,21 @@
 
 **Wynik:** lokalny odbiór techniczny przeszedł. Właściciel projektu nie zatwierdził jeszcze publikacji ani użycia prawdziwych danych.
 
+## Stan przed przeglądem właściciela · 30.11.2026
+
+Po lokalnym odbiorze sprawdzono w osobnych projektach testowych Supabase usunięcie fikcyjnego konta i warunki retencji ligi. Pełny zrzut danych `auth`, `public` i `app_private` odtworzono w projekcie z wcześniej zastosowanymi migracjami; działały logowanie i ranking. Osobna zaszyfrowana kopia pobrana z Google Drive została odszyfrowana przez właściciela i odtworzona w pustym lokalnym stosie: sprawdzono konta, role, prywatność typów i dane ligi. Codzienne zadanie Windows dla **projektu testowego** wykonało pierwszą kopię, a szyfrogram był widoczny w Drive. Dowody i granice prób opisują `docs/usuwanie-i-retencja.md` oraz `docs/kopie-i-odtwarzanie.md`.
+
+Właściciel potwierdził prywatny, niekomercyjny charakter ligi i Frankfurt jako miejsce przyszłego projektu z danymi. `vercel.json` ustawia region funkcji `fra1`. To przygotowanie konfiguracji; aplikacja nie została wdrożona.
+
+### Warunki pozostające przed publikacją
+
+- [ ] Właściciel przegląda kryteria F00–F05, N1–N5, ograniczenia poniżej i podejmuje decyzję o odbiorze MVP.
+- [ ] Na fikcyjnych danych uczestnicy docelowi sprawdzają znalezienie terminarza, blokadę typowania i odczyt tabeli; wynik badania jest zapisany bez danych osobowych.
+- [ ] Właściciel przygotowuje osobne środowisko docelowe, potwierdza jego bezpłatny plan i region oraz weryfikuje reguły dostępu bez przekazywania agentowi sekretów lub prawdziwych danych.
+- [ ] Właściciel konfiguruje pocztę Auth, potwierdzanie adresów i ochronę przed wyciekłymi hasłami oraz przygotowuje informację o danych dla uczestników.
+- [ ] Właściciel zatwierdza i sprawdza procedurę usuwania kont i retencji: kontrolę `ends_on`, wyników, nowych meczów, 90 dni bez logowania oraz okresu przechowywania kopii.
+- [ ] Właściciel uruchamia i sprawdza codzienne kopie **właściwego środowiska**, potwierdza synchronizację z Drive, sposób obsługi nieudanej kopii oraz próbę odtworzenia. Zadanie testowe nie spełnia tego warunku.
+
 ## Sprawdzone karty
 
 | Karta | Wynik i dowód |
@@ -28,6 +43,8 @@
 - Lokalny doradca bezpieczeństwa Supabase nie zgłosił ostrzeżeń. Learning F02 o jawnym `turbopack.root` odpowiada używanej odizolowanej kompilacji i nie zawiera danych osobowych. `trail check` nie wykazał konfliktów.
 
 ## Ograniczenia i decyzja właściciela
+
+Punkty poniżej zachowują zakres odbioru z 28.11.2026; późniejsze wyniki i aktualne warunki publikacji podano na początku dokumentu.
 
 1. Odbiór Fazy C dotyczył lokalnego środowiska. Skrypty integracyjne w ignorowanym katalogu `.tools/` nie są częścią repozytorium. Późniejsza próba hostowana zastosowała migracje i sprawdziła warunek retencji oraz usunięcie fikcyjnego konta; jej wynik i ograniczenia opisuje `docs/usuwanie-i-retencja.md`.
 2. Po odbiorze Fazy C wykonano dodatkową próbę odtworzenia fikcyjnych danych aplikacji i Auth w drugim lokalnym stosie Supabase. Zgadzały się liczby rekordów i relacje; działały logowanie, odczyt własnych punktów i ranking przez API. Późniejsza próba w osobnym hostowanym projekcie potwierdziła odtworzenie wybranych rekordów, nowe logowanie i ranking; nie była pełnym zrzutem projektu. Szczegóły i ograniczenia są w `docs/kopie-i-odtwarzanie.md`.
