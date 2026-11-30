@@ -27,7 +27,7 @@ npm run dev
 
 Aplikacja działa na `http://localhost:3000`; konto jest pod `/konto`, terminarz pod `/terminarz`, własne typy pod `/typowanie`, wyniki pod `/wyniki`, a ranking pod `/tabela`. Administrator może utworzyć jedną edycję piłkarską, dodawać drużyny i mecze, poprawiać mecze przed rozpoczęciem oraz wpisywać lub korygować wynik końcowy po rozpoczęciu. Zalogowany uczestnik zapisuje i zmienia wyłącznie własny typ przed rozpoczęciem meczu; po rozliczeniu na tej samej karcie widzi własny typ, wynik końcowy i punkty. Strona wyników również pokazuje własny typ, a tabela pozycję w lidze. Używaj wyłącznie fikcyjnych danych.
 
-Po otwarciu „Twoich typów” widok wybiera dzień najbliższego nierozpoczętego meczu; po rozegraniu całego terminarza pokazuje ostatni dzień. Przycisk „Ostatni rozliczony mecz” prowadzi do dnia z końcowym wynikiem i punktami. Próby z właścicielem i drugim obstawiaczem oraz ograniczenia opisuje `docs/odbior-faza-c.md`; poprawiony widok wymaga ponownego sprawdzenia przez uczestnika.
+Po otwarciu „Twoich typów” widok wybiera dzień najbliższego nierozpoczętego meczu; po rozegraniu całego terminarza pokazuje ostatni dzień. Przycisk „Ostatni rozliczony mecz” prowadzi do dnia z końcowym wynikiem i punktami. Próby z właścicielem i drugim obstawiaczem oraz ograniczenia opisuje `docs/odbior-faza-c.md`; drugi obstawiacz pozytywnie ocenił poprawiony układ, ale nie przekazano szczegółowego przebiegu ponownej próby.
 
 Do uruchomienia lokalnej bazy potrzebne są Supabase CLI i Docker Desktop. Na tym komputerze CLI 3.4.0 znajduje się w ignorowanym przez Git katalogu `.tools/supabase/`; z katalogu projektu uruchom w PowerShell:
 

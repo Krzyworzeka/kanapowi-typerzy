@@ -8,7 +8,7 @@ Kanapowi Typerzy to aplikacja do typowania wyników meczów piłkarskich w czasi
 
 ## 2. Co pokazały testy
 
-W1–W4 pochodzą z kontroli prototypu, nie z testów z ludźmi. 30.11.2026 właściciel przekazał obserwację z próby drugiego obstawiacza na fikcyjnych danych (W5).
+W1–W4 pochodzą z kontroli prototypu, nie z testów z ludźmi. 30.11.2026 właściciel przekazał obserwację z próby drugiego obstawiacza na fikcyjnych danych oraz jego opinię po poprawce (W5–W6).
 
 | ID | Obserwacja | Wniosek | Decyzja | Gdzie |
 |---|---|---|---|---|
@@ -17,8 +17,9 @@ W1–W4 pochodzą z kontroli prototypu, nie z testów z ludźmi. 30.11.2026 wła
 | W3 | Kontrola: kwalifikacje pokazują lidera, dalsze miejsca i aktywnego obstawiacza. | Widok działa na danych przykładowych; nie potwierdza rankingu na danych wspólnej ligi. | Tabela wspólnej ligi jest w MVP z decyzji właściciela; rozbudowane kwalifikacje są „Później”. | E6, F05 |
 | W4 | Kontrola: składnia JavaScript prototypu jest poprawna. | Kontrola składni przeszła. | Bez zmian. | prototyp |
 | W5 | Drugi obstawiacz zapisał typ i znalazł własne miejsce w tabeli, lecz na stronie wyników brakowało mu zestawienia własnego typu z wynikiem meczu. Zaproponował połączenie typowania, wyniku i punktów na jednej karcie. | Odczyt rozliczenia wymagał przechodzenia między ekranami; dla nierozliczonego meczu potrzebny jest jasny stan oczekiwania. Nie potwierdzono, czy wynik spotkania był już wpisany. | Pokazać własny typ, wynik końcowy i punkty razem w „Twoich typach”; na stronie „Wyniki” dodać własny typ. Nie pokazywać wyniku ani punktów przed rozliczeniem. | E4–E5, F03–F04 |
+| W6 | Po ponownym sprawdzeniu drugi obstawiacz pozytywnie ocenił nowe rozwiązanie. Właściciel nie przekazał szczegółowego przebiegu tej próby. | Zmiana układu odpowiada zgłoszonej potrzebie tej osoby; opinia nie dowodzi samodzielnego przejścia wszystkich zadań odbiorowych. | Zachować układ z DEC-19 i udokumentować ograniczony zakres obserwacji. | E4–E5, F03–F04, Faza C |
 
-**Ryzyko:** nie wiadomo jeszcze, czy obstawiacze samodzielnie znajdą terminarz, zrozumieją blokadę typowania i poprawnie odczytają tabelę. Należy to sprawdzić w testach z docelowymi uczestnikami przed publikacją.
+**Ryzyko:** dotychczasowe próby potwierdziły zapis typu i odnalezienie własnego miejsca u drugiego obstawiacza oraz pozytywny odbiór poprawionego układu. Brak szczegółowej obserwacji blokady typowania i odczytu rozliczonego meczu przez tę osobę; należy je sprawdzić przed publikacją.
 
 ## 3. Zakres MVP
 
