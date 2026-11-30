@@ -41,6 +41,8 @@ Sam `schema.sql` **nie zawierał** wyzwalacza `on_auth_user_created` na zarządz
 
 Na Windows zainstalowano bezpłatne `age` 1.3.2 z pakietu `FiloSottile.age`. 29.11.2026 sprawdzono lokalnie szyfrowanie kluczem publicznym i odczyt kluczem prywatnym na pliku zawierającym wyłącznie fikcyjne zdanie. Sumy SHA-256 oryginału i odtworzonego pliku były równe; plik, szyfrogram i próbny klucz usunięto. Próba potwierdza działanie narzędzia na tym komputerze, nie wybiera jeszcze miejsca przechowywania prawdziwych kopii ani klucza właściciela.
 
+30.11.2026 właściciel sam utworzył własną parę kluczy. Agent użył wyłącznie przekazanego klucza publicznego do zaszyfrowania fikcyjnego zdania; właściciel potwierdził odczyt kluczem prywatnym. Dwa pliki próby usunięto, a prywatnego klucza agent nie odczytywał ani nie zmieniał. Pozostaje wybrać osobne miejsce przechowywania klucza po awarii komputera oraz miejsce i okres przechowywania zaszyfrowanych kopii.
+
 Właściciel sam tworzy parę kluczy poleceniem `age-keygen -o <ścieżka-klucza-prywatnego-poza-repozytorium>`, zachowuje wypisany klucz publiczny `age1…` i przechowuje klucz prywatny w bezpiecznym miejscu dostępnym także po awarii komputera. Na tym komputerze alias `age-keygen` może być niedostępny w PowerShell uruchomionym z aplikacji mimo instalacji przez WinGet; sprawdzona ścieżka bezpośrednia to:
 
 ```powershell
