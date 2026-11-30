@@ -61,7 +61,11 @@ export default function PredictionsPage() {
       setDrafts(Object.fromEntries(ownData.predictions.map((item) => [
         item.match_id, { home: String(item.home_goals), away: String(item.away_goals) }
       ])));
-      if (scheduleData.matches.length) setSelectedDay(warsawDay(scheduleData.matches[0].starts_at));
+      if (scheduleData.matches.length) {
+        const nextMatch = scheduleData.matches.find((match) => Date.parse(match.starts_at) > Date.now());
+        const initialMatch = nextMatch ?? scheduleData.matches[scheduleData.matches.length - 1];
+        setSelectedDay(warsawDay(initialMatch.starts_at));
+      }
       setView("ready");
     } catch {
       setView("unavailable");

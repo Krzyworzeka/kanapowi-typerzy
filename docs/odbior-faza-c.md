@@ -12,6 +12,8 @@ Po lokalnym odbiorze sprawdzono w osobnych projektach testowych Supabase usunię
 
 Właściciel potwierdził prywatny, niekomercyjny charakter ligi i Frankfurt jako miejsce przyszłego projektu z danymi. `vercel.json` ustawia region funkcji `fra1`. To przygotowanie konfiguracji; aplikacja nie została wdrożona.
 
+Kontrola interfejsu wykonana przez agenta 30.11.2026 na lokalnej fikcyjnej lidze objęła terminarz, rozróżnienie statusów, błąd tekstu w polu goli, zapis i odczyt typu po odświeżeniu, blokadę rozpoczętego meczu oraz tabelę trzech graczy z własną pozycją. Wszystkie te kroki przeszły. Wykryto i poprawiono otwieranie najstarszego, zamkniętego dnia typowania: po zmianie widok otwiera dzień najbliższego nierozpoczętego meczu. Nie jest to jeszcze obserwacja zachowania docelowych uczestników, dlatego odpowiedni warunek poniżej pozostaje otwarty.
+
 ### Warunki pozostające przed publikacją
 
 - [ ] Właściciel przegląda kryteria F00–F05, N1–N5, ograniczenia poniżej i podejmuje decyzję o odbiorze MVP.
