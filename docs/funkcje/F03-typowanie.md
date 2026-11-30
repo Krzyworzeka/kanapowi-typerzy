@@ -15,6 +15,8 @@ Obstawiacz zapisuje lub zmienia swój typ do chwili rozpoczęcia meczu.
 
 Ekran pokazuje terminarz pogrupowany według daty. Użytkownik wybiera dzień, widzi drużyny, godzinę i status. Dla każdego meczu przed rozpoczęciem wpisuje całkowitą liczbę goli gospodarzy i gości. Typ zapisuje się trwale po potwierdzeniu. Po rozpoczęciu pola są zablokowane. Typy innych osób nie są widoczne. Jeśli administrator skorygował mecz przed rozpoczęciem, wcześniejsze typy nie istnieją i obstawiacz wprowadza typ ponownie.
 
+Po rozliczeniu karta tego samego meczu zestawia własny typ, wynik końcowy i własne punkty (DEC-19). Skrót do ostatniego rozliczonego meczu pomaga odnaleźć wcześniejszy dzień. Gdy mecz się rozpoczął, lecz wynik końcowy nie został wpisany, ekran wyjaśnia oczekiwanie na rozliczenie i nie pokazuje punktów.
+
 ## Kryteria akceptacji
 
 - F03-KA1 [test, ręcznie]: Gdy zalogowany obstawiacz wpisze `2` i `1` dla meczu rozpoczynającego się później, typ zapisuje się i pozostaje po odświeżeniu.

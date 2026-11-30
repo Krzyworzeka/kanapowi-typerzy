@@ -4,7 +4,7 @@ import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
 type Match = { id: string; home_team_id: string; away_team_id: string; starts_at: string; result_home: number | null; result_away: number | null; status: string };
 type Schedule = { teams: { id: string; name: string }[]; matches: Match[] };
-type Prediction = { match_id: string; points: number | null };
+type Prediction = { match_id: string; home_goals: number; away_goals: number; points: number | null };
 type Draft = { home: string; away: string };
 type FieldErrors = { homeGoals?: string; awayGoals?: string };
 
@@ -136,9 +136,11 @@ export default function ResultsPage() {
                   <span>{status}</span>
                 </div>
                 <p><time dateTime={match.starts_at}>{timeFormatter.format(new Date(match.starts_at))} (Warszawa)</time></p>
+                {own[match.id] ? <p className="saved-label">Twój typ: {own[match.id].home_goals}:{own[match.id].away_goals}</p>
+                  : <p>Nie zapisano własnego typu.</p>}
                 {final ? <><p className="saved-label">Wynik końcowy: {match.result_home}:{match.result_away}</p>
-                  {own[match.id] ? <p>Twoje punkty: {own[match.id].points ?? "—"}</p> : <p>Nie zapisano własnego typu.</p>}</>
-                  : <p>Wynik końcowy i punkty nie są jeszcze dostępne.</p>}
+                  {own[match.id] && <p>Twoje punkty: {own[match.id].points ?? "—"}</p>}</>
+                  : <p>{started ? "Wynik końcowy i punkty pojawią się po wpisaniu wyniku przez administratora." : "Mecz jeszcze się nie rozpoczął. Wynik końcowy i punkty nie są dostępne."}</p>}
                 {role === "administrator" && started && <form onSubmit={(event) => void save(event, match.id)} noValidate>
                   <div className="score-fields">
                     <div className="form-field"><label htmlFor={`result-home-${match.id}`}>Gole gospodarzy</label><input id={`result-home-${match.id}`} inputMode="numeric" value={draft.home} disabled={busy} aria-invalid={Boolean(matchErrors.homeGoals)} onChange={(event) => setDraft(match.id, "home", event.target.value)} />{matchErrors.homeGoals && <p className="field-error">{matchErrors.homeGoals}</p>}</div>

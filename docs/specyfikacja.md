@@ -8,7 +8,7 @@ Kanapowi Typerzy to aplikacja do typowania wyników meczów piłkarskich w czasi
 
 ## 2. Co pokazały testy
 
-Nie przeprowadzono testów użyteczności z uczestnikami. Dostępne wyniki pochodzą z kontroli prototypu, nie z testów z ludźmi.
+W1–W4 pochodzą z kontroli prototypu, nie z testów z ludźmi. 30.11.2026 właściciel przekazał obserwację z próby drugiego obstawiacza na fikcyjnych danych (W5).
 
 | ID | Obserwacja | Wniosek | Decyzja | Gdzie |
 |---|---|---|---|---|
@@ -16,6 +16,7 @@ Nie przeprowadzono testów użyteczności z uczestnikami. Dostępne wyniki pocho
 | W2 | Kontrola: widok wyników pokazuje mecze zakończone, nadchodzące i trwające. | Prototyp rozróżnia statusy spotkań. | Zachować w MVP. | E5, F04 |
 | W3 | Kontrola: kwalifikacje pokazują lidera, dalsze miejsca i aktywnego obstawiacza. | Widok działa na danych przykładowych; nie potwierdza rankingu na danych wspólnej ligi. | Tabela wspólnej ligi jest w MVP z decyzji właściciela; rozbudowane kwalifikacje są „Później”. | E6, F05 |
 | W4 | Kontrola: składnia JavaScript prototypu jest poprawna. | Kontrola składni przeszła. | Bez zmian. | prototyp |
+| W5 | Drugi obstawiacz zapisał typ i znalazł własne miejsce w tabeli, lecz na stronie wyników brakowało mu zestawienia własnego typu z wynikiem meczu. Zaproponował połączenie typowania, wyniku i punktów na jednej karcie. | Odczyt rozliczenia wymagał przechodzenia między ekranami; dla nierozliczonego meczu potrzebny jest jasny stan oczekiwania. Nie potwierdzono, czy wynik spotkania był już wpisany. | Pokazać własny typ, wynik końcowy i punkty razem w „Twoich typach”; na stronie „Wyniki” dodać własny typ. Nie pokazywać wyniku ani punktów przed rozliczeniem. | E4–E5, F03–F04 |
 
 **Ryzyko:** nie wiadomo jeszcze, czy obstawiacze samodzielnie znajdą terminarz, zrozumieją blokadę typowania i poprawnie odczytają tabelę. Należy to sprawdzić w testach z docelowymi uczestnikami przed publikacją.
 
@@ -60,12 +61,12 @@ Pierwsze trzy zalogowane konta uzyskują rolę administratora (DEC-3). Każda p�
 | E1 | Rejestracja i logowanie | Wszyscy | Nowy | F01 |
 | E2 | Panel mistrzostw | Administrator | Nowy | F02 |
 | E3 | Drużyny i terminarz | Administrator | Nowy | F02 |
-| E4 | Typowanie meczów | Obstawiacz | Zachowany i rozszerzony o konta oraz trwały zapis | F03 |
-| E5 | Wyniki meczów | Obstawiacz | Zachowany | F04 |
+| E4 | Typowanie meczów i własne rozliczenie | Obstawiacz | Zachowany i rozszerzony o konta, trwały zapis oraz wynik i punkty po rozliczeniu | F03, F04 |
+| E5 | Wyniki meczów z własnym typem | Obstawiacz | Zachowany i uzupełniony o własny typ | F04 |
 | E6 | Tabela ligi | Obstawiacz | Widok prototypu dostosowany do wspólnej ligi | F05 |
 | E7 | Wpisanie/poprawa wyniku | Administrator | Nowy formularz dla roli administratora | F04 |
 
-Administrator tworzy mistrzostwa, dodaje drużyny, układa mecze i po spotkaniach wpisuje wyniki. Obstawiacz rejestruje konto, wybiera dostępny mecz, zapisuje wynik typowany, a po zakończeniu spotkań sprawdza punkty i tabelę. Szczegóły stanów pustych, walidacji i błędów są w kartach.
+Administrator tworzy mistrzostwa, dodaje drużyny, układa mecze i po spotkaniach wpisuje wyniki. Obstawiacz rejestruje konto, wybiera dostępny mecz i zapisuje typ; po rozliczeniu widzi własny typ, wynik końcowy i punkty razem na karcie tego meczu oraz pozycję w tabeli. Strona wyników również zestawia wynik z własnym typem. Szczegóły stanów pustych, walidacji i błędów są w kartach.
 
 ## 6. Model danych
 
@@ -179,6 +180,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 - DEC-16: Konto jest nieaktywne po 90 dniach bez logowania. Źródło: właściciel, 29.11.2026.
 - DEC-17: Zaszyfrowane kopie danych ligi przechowuje się przez miesiąc od daty `ends_on`, tak jak dane źródłowe. Po upływie tego okresu i spełnieniu warunków z DEC-15 usuwa się kopie obejmujące tę ligę. Źródło: właściciel, 30.11.2026.
 - DEC-18: Kopię danych wykonuje się codziennie. Źródło: właściciel, 30.11.2026.
+- DEC-19: Po próbie z drugim obstawiaczem karta meczu w „Twoich typach” pokazuje po rozliczeniu własny typ, wynik końcowy i punkty. Strona „Wyniki” również pokazuje własny typ; przed wpisaniem wyniku końcowego jasno wskazuje oczekiwanie na rozliczenie. Typy innych osób pozostają prywatne. Źródło: relacja właściciela z próby, 30.11.2026.
 
 **Założenia do akceptacji**
 - A1: Nick i hasło służą do logowania; e-mail jest wymagany przy rejestracji, ale w MVP nie służy do logowania ani odzyskiwania hasła.
@@ -200,7 +202,7 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 
 ## 12. Pytania otwarte i ryzyka
 
-- R1: Brak testu użyteczności z obstawiaczami — ryzyko problemów z typowaniem i odczytem tabeli. Ograniczenie: testować na fikcyjnych danych przed publikacją.
+- R1: Próby z właścicielem i jednym dodatkowym obstawiaczem wykazały brak czytelnego zestawienia typu z wynikiem i punktami; szersza obserwacja nadal pozostaje do wykonania. Ograniczenie: ponowić próbę na fikcyjnych danych po poprawce przed publikacją.
 - R2: Przydział pierwszych trzech adminów jest wrażliwy na równoczesne rejestracje. Ograniczenie: decyzję wdrożyć w sposób atomowy i sprawdzić testem współbieżności.
 - R3: Termin 29.11.2026 i budżet 0 zł miesięcznie ograniczają wybór usług oraz dostępność aplikacji i kopii. Ograniczenie: przed publikacją sprawdzić zgodność z bezpłatnymi planami i udokumentować procedurę kopii.
 - R4: Prywatne ligi i ligi zespołowe mogą zmienić model uprawnień. Ograniczenie: nie implementować ich jako ukrytej części MVP; zaplanować osobno.

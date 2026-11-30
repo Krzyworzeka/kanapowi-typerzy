@@ -2,7 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
-type Match = { id: string; home_team_id: string; away_team_id: string; starts_at: string };
+type Match = { id: string; home_team_id: string; away_team_id: string; starts_at: string; result_home: number | null; result_away: number | null };
 type Team = { id: string; name: string };
 type Prediction = { id: string; match_id: string; home_goals: number; away_goals: number; points: number | null };
 type Draft = { home: string; away: string };
@@ -127,6 +127,8 @@ export default function PredictionsPage() {
 
   const teamNames = new Map(schedule.teams.map((team) => [team.id, team.name]));
   const matchesForDay = schedule.matches.filter((match) => warsawDay(match.starts_at) === selectedDay);
+  const lastFinished = [...schedule.matches].reverse().find((match) =>
+    match.result_home !== null && match.result_away !== null);
 
   return (
     <main className="shell">
@@ -154,11 +156,13 @@ export default function PredictionsPage() {
                 <label htmlFor="prediction-day">Dzień</label>
                 <input id="prediction-day" type="date" value={selectedDay} onChange={(event) => setSelectedDay(event.target.value)} />
                 <button type="button" className="secondary-button" aria-label="Następny dzień" onClick={() => setSelectedDay(moveDay(selectedDay, 1))}>→</button>
+                {lastFinished && <button type="button" className="secondary-button" onClick={() => setSelectedDay(warsawDay(lastFinished.starts_at))}>Ostatni rozliczony mecz</button>}
               </div>
               {matchesForDay.length === 0 ? <p>Brak meczów w wybranym dniu.</p> : (
                 <div className="prediction-list">
                   {matchesForDay.map((match) => {
                     const open = new Date(match.starts_at).getTime() > now;
+                    const final = match.result_home !== null && match.result_away !== null;
                     const draft = drafts[match.id] ?? { home: "", away: "" };
                     const own = predictions[match.id];
                     const matchErrors = errors[match.id] ?? {};
@@ -167,15 +171,18 @@ export default function PredictionsPage() {
                       <article className="prediction-card" key={match.id}>
                         <div className="prediction-heading">
                           <h2>{teamNames.get(match.home_team_id)} – {teamNames.get(match.away_team_id)}</h2>
-                          <span>{timeFormatter.format(new Date(match.starts_at))} (Warszawa) · {open ? "Nadchodzący" : "Rozpoczęty"}</span>
+                          <span>{timeFormatter.format(new Date(match.starts_at))} (Warszawa) · {final ? "Zakończony" : open ? "Nadchodzący" : "W toku"}</span>
                         </div>
                         <form onSubmit={(event) => void save(event, match.id)} noValidate>
                           <div className="score-fields">
                             <div className="form-field"><label htmlFor={`home-${match.id}`}>Gole gospodarzy</label><input id={`home-${match.id}`} inputMode="numeric" value={draft.home} disabled={!open || busy} aria-invalid={Boolean(matchErrors.homeGoals)} onChange={(event) => setDraft(match.id, "home", event.target.value)} />{matchErrors.homeGoals && <p className="field-error">{matchErrors.homeGoals}</p>}</div>
                             <div className="form-field"><label htmlFor={`away-${match.id}`}>Gole gości</label><input id={`away-${match.id}`} inputMode="numeric" value={draft.away} disabled={!open || busy} aria-invalid={Boolean(matchErrors.awayGoals)} onChange={(event) => setDraft(match.id, "away", event.target.value)} />{matchErrors.awayGoals && <p className="field-error">{matchErrors.awayGoals}</p>}</div>
                           </div>
-                          {own && <p className="saved-label">Twój zapis: {own.home_goals}:{own.away_goals}</p>}
+                          {own && <p className="saved-label">Twój typ: {own.home_goals}:{own.away_goals}</p>}
                           {!open && !own && <p>Nie zapisano typu przed rozpoczęciem.</p>}
+                          {final ? <><p className="saved-label">Wynik końcowy: {match.result_home}:{match.result_away}</p>
+                            {own && <p>Twoje punkty: {own.points ?? "—"}</p>}</>
+                            : !open && <p>Wynik końcowy i punkty pojawią się po wpisaniu wyniku przez administratora.</p>}
                           {messages[match.id] && <p className={messages[match.id] === "Typ zapisany." ? "success-message" : "form-message"} role="alert">{messages[match.id]}</p>}
                           <button className="primary-button" type="submit" disabled={!open || busy}>{busy ? "Zapisuję…" : own ? "Zmień typ" : "Zapisz typ"}</button>
                         </form>

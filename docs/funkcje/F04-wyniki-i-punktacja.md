@@ -14,6 +14,7 @@ Administrator wpisuje końcowy wynik, po czym aplikacja rozlicza typy i pokazuje
 ## Zachowanie
 
 Administrator wybiera zakończony mecz i wpisuje gole obu drużyn po dogrywce, bez rzutów karnych. Wynik może później poprawić. Aplikacja przelicza wtedy wszystkie punkty tego meczu. Rozliczenie kategorii nie sumuje się: dokładny wynik daje 5; inaczej trafny zwycięzca 2; inaczej trafny remis 3; nietrafione rozstrzygnięcie 0. Obstawiający widzi końcowy wynik i własne punkty. Widok wyników pokazuje mecze nadchodzące, trwające i zakończone; MVP nie wymaga wpisywania wyniku na żywo.
+Na stronie wyników obstawiacz widzi również własny zapisany typ (DEC-19); dla meczu bez wyniku otrzymuje komunikat odpowiedni do stanu meczu. Po rozliczeniu wynik i własne punkty są dostępne także na karcie meczu w „Twoich typach”. Typy innych osób pozostają niewidoczne.
 
 ## Kryteria akceptacji
 
