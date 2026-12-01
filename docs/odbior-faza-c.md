@@ -4,7 +4,7 @@
 
 **Zakres:** F00–F05, N1–N5, fikcyjne konta i mecze, lokalny Supabase oraz odizolowana kompilacja Next.js bez `.env`.
 
-**Wynik:** lokalny odbiór techniczny przeszedł. Właściciel projektu nie zatwierdził jeszcze publikacji ani użycia prawdziwych danych.
+**Wynik:** lokalny odbiór techniczny przeszedł; 1.12.2026 właściciel zatwierdził techniczny odbiór Fazy C z ograniczeniami. Zgoda nie obejmuje publikacji aplikacji jako Production ani użycia prawdziwych danych.
 
 ## Przegląd końcowy Fazy C · 30.11.2026
 
@@ -14,9 +14,9 @@ Na aktualnym chronionym Preview ponownie zalogowano fikcyjne konto i odczytano z
 
 **Granica odbioru:** nie zebrano szczegółowego przebiegu ponownej próby drugiego obstawiacza z blokadą rozpoczętego meczu i odczytem rozliczonego spotkania. Testy lokalne sprawdziły te warunki, lecz nie zastępują szerszej obserwacji uczestników. Warunki środowiska docelowego, poczty Auth, usuwania danych i codziennych kopii właściwego projektu pozostają otwarte. Odbiór techniczny nie jest zgodą na dopuszczenie prawdziwych kont ani na zastąpienie neutralnej strony Production aplikacją.
 
-**Decyzja właściciela o odbiorze technicznym:** oczekuje na potwierdzenie po przeglądzie tego dokumentu i otwartych warunków poniżej.
+**Decyzja właściciela o odbiorze technicznym:** zatwierdzono 1.12.2026 po przedstawieniu wyników F00–F05, N1–N5 i otwartych warunków. Odbiór dotyczy MVP na fikcyjnych danych; warunki przed uruchomieniem dla prawdziwych osób pozostają otwarte.
 
-## Stan przed przeglądem właściciela · 30.11.2026
+## Dodatkowe dowody zebrane 30.11.2026
 
 Po lokalnym odbiorze sprawdzono w osobnych projektach testowych Supabase usunięcie fikcyjnego konta i warunki retencji ligi. Pełny zrzut danych `auth`, `public` i `app_private` odtworzono w projekcie z wcześniej zastosowanymi migracjami; działały logowanie i ranking. Osobna zaszyfrowana kopia pobrana z Google Drive została odszyfrowana przez właściciela i odtworzona w pustym lokalnym stosie: sprawdzono konta, role, prywatność typów i dane ligi. Codzienne zadanie Windows dla **projektu testowego** wykonało pierwszą kopię, a szyfrogram był widoczny w Drive. Dowody i granice prób opisują `docs/usuwanie-i-retencja.md` oraz `docs/kopie-i-odtwarzanie.md`.
 
@@ -32,7 +32,7 @@ W chronionym Preview Vercel 30.11.2026 sprawdzono logowanie fikcyjnego obstawiac
 
 ### Warunki pozostające przed publikacją
 
-- [ ] Właściciel przegląda kryteria F00–F05, N1–N5, ograniczenia poniżej i podejmuje decyzję o odbiorze MVP.
+- [x] Właściciel zatwierdził techniczny odbiór F00–F05 i N1–N5 na fikcyjnych danych z ograniczeniami opisanymi w tym dokumencie (1.12.2026).
 - [x] Drugi obstawiacz ponownie sprawdził poprawiony układ DEC-19 i ocenił go pozytywnie; informację przekazał właściciel bez danych osobowych.
 - [ ] Na fikcyjnych danych uczestnicy docelowi ponownie sprawdzają znalezienie terminarza, blokadę typowania, odczyt tabeli oraz wspólną kartę typu, wyniku i punktów po poprawce DEC-19; wynik badania jest zapisany bez danych osobowych.
 - [ ] Właściciel przygotowuje osobne środowisko docelowe, potwierdza jego bezpłatny plan i region oraz weryfikuje reguły dostępu bez przekazywania agentowi sekretów lub prawdziwych danych.
@@ -68,4 +68,4 @@ Punkty poniżej zachowują zakres odbioru z 28.11.2026; późniejsze wyniki i ak
 1. Odbiór Fazy C dotyczył lokalnego środowiska. Skrypty integracyjne w ignorowanym katalogu `.tools/` nie są częścią repozytorium. Późniejsza próba hostowana zastosowała migracje i sprawdziła warunek retencji oraz usunięcie fikcyjnego konta; jej wynik i ograniczenia opisuje `docs/usuwanie-i-retencja.md`.
 2. Po odbiorze Fazy C wykonano dodatkową próbę odtworzenia fikcyjnych danych aplikacji i Auth w drugim lokalnym stosie Supabase. Zgadzały się liczby rekordów i relacje; działały logowanie, odczyt własnych punktów i ranking przez API. Późniejsza próba w osobnym hostowanym projekcie potwierdziła odtworzenie wybranych rekordów, nowe logowanie i ranking; nie była pełnym zrzutem projektu. Szczegóły i ograniczenia są w `docs/kopie-i-odtwarzanie.md`.
 3. Właściciel ustalił budżet usług na 0 zł miesięcznie (DEC-11), potwierdził brak wyniku na żywo w MVP (DEC-12) oraz miesiąc przechowywania danych po zakończeniu ligi bez nowych spotkań (DEC-13). Użytkownik może usunąć własne konto, a administrator nieaktywne konto; funkcje interfejsu nie są wymagane w MVP (DEC-14). Data końca jest zapisywana przy definiowaniu edycji w `ends_on`; usunięcie po miesiącu wymaga też rozliczenia wszystkich meczów i braku nowych spotkań (DEC-15). Nieaktywność konta oznacza 90 dni bez logowania (DEC-16). Lokalna próba usunięcia fikcyjnego konta i danych ligi jest opisana w `docs/usuwanie-i-retencja.md`. Przed publikacją właściciel potwierdza zgodność z warunkami bezpłatnych planów, sposób sprawdzania nowych spotkań i nieaktywności, zatwierdza oraz sprawdza procedurę w osobnym środowisku przedprodukcyjnym, potwierdza region, konfiguruje odrębne sekrety oraz pocztę Auth, przygotowuje informację o danych i sprawdza pełne odtworzenie w osobnym środowisku Supabase.
-4. Właściciel przegląda ten odbiór przed uznaniem MVP za gotowe do publikacji. Do tego czasu nie dopuszczać prawdziwych kont i danych.
+4. Właściciel zatwierdził odbiór techniczny Fazy C. Gotowość do publikacji z prawdziwymi kontami wymaga osobnego zamknięcia warunków z listy powyżej; do tego czasu używać wyłącznie danych fikcyjnych.
