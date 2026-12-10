@@ -218,6 +218,8 @@ Zachować kierunek `DESIGN.md`: granat, limonkowy akcent, karty, czytelne komuni
 
 **Faza C — weryfikacja:** agent na najwyższym poziomie sprawdza każdą kartę względem jej kryteriów i niezmienników, a na końcu całe MVP. Następnie wykonaj test użyteczności z kilkoma obstawiaczami na danych fikcyjnych.
 
+**Artefakt nr 2 — końcowe przekazanie:** przygotuj: (1) link do repozytorium aplikacji — publicznego lub prywatnego; (2) publiczny link do działającej aplikacji oraz dane konta testowego z przykładowymi, fikcyjnymi danymi; (3) krótką prezentację końcową obejmującą opis aplikacji, zastosowane technologie, 2–3 slajdy pokazujące działanie, krótką refleksję oraz linki do repozytorium i aplikacji. Hasło konta testowego przekazuj poza repozytorium i nie umieszczaj go w publicznej prezentacji; konto nie może zawierać prawdziwych danych.
+
 | Plik | Zawartość |
 |---|---|
 | `brief.md`, `docs/brief.md` | Brief prototypu; źródło problemu i początkowego zakresu |
