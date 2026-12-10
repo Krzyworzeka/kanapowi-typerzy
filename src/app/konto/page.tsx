@@ -5,10 +5,11 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 type Profile = { nick: string; role: "administrator" | "obstawiacz" };
 type ViewStatus = "checking" | "signedOut" | "signedIn" | "unavailable";
 type FormMode = "register" | "login";
+const demoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "1";
 
 export default function AccountPage() {
   const [view, setView] = useState<ViewStatus>("checking");
-  const [mode, setMode] = useState<FormMode>("register");
+  const [mode, setMode] = useState<FormMode>(demoMode ? "login" : "register");
   const [profile, setProfile] = useState<Profile | null>(null);
   const [nick, setNick] = useState("");
   const [email, setEmail] = useState("");
@@ -140,7 +141,9 @@ export default function AccountPage() {
               {mode === "register" ? "Utwórz konto" : "Zaloguj się"}
             </h1>
             <p className="form-intro">
-              {mode === "register"
+              {demoMode
+                ? "Wersja demonstracyjna: zaloguj się danymi konta testowego."
+                : mode === "register"
                 ? "Nick będzie widoczny w tabeli ligi. E-mail pozostaje prywatny."
                 : "Do logowania użyj nicku i hasła."}
             </p>
@@ -201,7 +204,7 @@ export default function AccountPage() {
                     : "Zaloguj się"}
               </button>
             </form>
-            <button
+            {!demoMode && <button
               className="text-button"
               type="button"
               onClick={() => {
@@ -211,7 +214,7 @@ export default function AccountPage() {
               }}
             >
               {mode === "register" ? "Masz konto? Zaloguj się" : "Nie masz konta? Utwórz je"}
-            </button>
+            </button>}
           </>
         )}
         {view === "signedIn" && message && (

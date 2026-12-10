@@ -2,6 +2,10 @@
 
 Specyfikacja MVP aplikacji do typowania wyników piłkarskich w jednej wspólnej lidze.
 
+## Demo
+
+[Otwórz działające demo](https://kanapowi-eksperci-test-20261130-pqwlb7hnr-typerzy.vercel.app/?_vercel_share=Vbc14HDaYhq69jhmH0rJdbpowTA8eubu). Projekt korzysta wyłącznie z fikcyjnych danych; terminarz zawiera mecze do 24 grudnia 2026. Konto testowe jest przekazywane osobno, bez hasła w repozytorium. W tym wdrożeniu rejestracja jest wyłączona przez `DEMO_MODE=1` na serwerze oraz `NEXT_PUBLIC_DEMO_MODE=1` w interfejsie. Wersja Production nadal pokazuje neutralną stronę startową.
+
 ## Dokumenty projektu
 
 - `brief.md` — brief prototypu.

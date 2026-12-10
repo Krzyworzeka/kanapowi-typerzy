@@ -8,6 +8,12 @@ import {
 import { registrationErrors } from "@/lib/auth-validation";
 
 export async function POST(request: NextRequest) {
+  if (process.env.DEMO_MODE === "1") {
+    return NextResponse.json(
+      { error: "W wersji demonstracyjnej użyj przekazanego konta testowego." },
+      { status: 403 }
+    );
+  }
   if (!isSameOrigin(request)) {
     return NextResponse.json({ error: "Żądanie odrzucone." }, { status: 403 });
   }
